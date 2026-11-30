@@ -136,6 +136,13 @@ RDV={
    q1='الانضمام · التواصل',q2='حجز موعد',subj='طلب موعد',
    body="مرحبًا،\n\nأرغب في حجز موعد مع Association Harmonie d'Amitié.\n\nالتاريخ: {d}\nالوقت: {t} (بتوقيت باريس)\nالطريقة (حضوريًا / هاتف / فيديو):\nالاسم الكامل:\nوسيلة التواصل:\nالموضوع:\n"),
 }
+# footer QR popup (join · contact form of the page language) - DRAFT 2026-11-30
+QRL={'zh':('扫码入会 · 联系','用手机扫码，打开入会与联系登记表。'),
+ 'fr':('QR code : adhérer · nous contacter','Scannez avec votre téléphone pour ouvrir le formulaire d\'adhésion et de contact.'),
+ 'en':('QR code: join · contact us','Scan with your phone to open the membership and contact form.'),
+ 'es':('Código QR: hacerse socio · contacto','Escanee con su teléfono para abrir el formulario de adhesión y contacto.'),
+ 'ru':('QR-код: вступить · связаться','Отсканируйте телефоном, чтобы открыть форму вступления и связи.'),
+ 'ar':('رمز QR: الانضمام · التواصل','امسحوا الرمز بالهاتف لفتح استمارة الانضمام والتواصل.')}
 # cookieless audience measurement: set to the GoatCounter site code once the association has created its account (e.g. 'harmonie-amitie'); '' = off
 GOATCOUNTER='harmonie-amitie'
 HEART='<svg class="ico" viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>'
@@ -147,7 +154,8 @@ FONTS=('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700'
 ZH_SERIF='https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap&text='
 FONTS_AR='&family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Sans+Arabic:wght@400;600'
 
-PAGES=['home','actions','gouvernance']
+PAGES=['home','actions','gouvernance','rendez-vous']
+PUBLIC=['home','actions','gouvernance']  # rendez-vous: internal page sent by link after email contact (noindex, not in menu/sitemap)
 def fname(pg): return '' if pg=='home' else pg+'.html'
 def url(l,pg='home'): return (BASE if l=='fr' else BASE+l+'/')+fname(pg)
 CLEAN=True  # site: clean folder URLs (/, /zh/); preview: explicit index.html
@@ -212,7 +220,7 @@ def page(l, preview=False, pg='home'):
          "organizer":{"@type":"Organization","name":"Comité d'animation culturelle Paris 1","url":"https://www.animationculturelle-paris1.com/"},
          "sponsor":{"@type":"Organization","name":"Commission nationale française pour l'UNESCO"}}]}
     if pg!='home':
-        t['title']=html.escape({'actions':T[l]['m_actions'],'gouvernance':T[l]['m_gov']}[pg],quote=False)+' · '+t['title']
+        t['title']=html.escape({'actions':T[l]['m_actions'],'gouvernance':T[l]['m_gov'],'rendez-vous':RDV[l]['k']}[pg],quote=False)+' · '+t['title']
     gctag=(f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if GOATCOUNTER and not preview else '')
     if GOATCOUNTER: t['pub']=html.escape(T[l]['pub_gc'],quote=False)
     ldtag=gctag+(f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>\n' if pg=='home' else '')
@@ -225,7 +233,7 @@ def page(l, preview=False, pg='home'):
 <meta property="og:url" content="{url(l,pg)}">
 <meta property="og:locale" content="{ {'fr':'fr_FR','zh':'zh_CN','en':'en_GB','es':'es_ES','ru':'ru_RU','ar':'ar_AR'}[l] }">
 <link rel="canonical" href="{url(l,pg)}">
-{alts}<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+{alts if pg in PUBLIC else '<meta name="robots" content="noindex, nofollow">'+chr(10)}<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 {ldtag}{fontlinks}{'%%ZHFONT%%' if zh else ''}
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -325,10 +333,11 @@ def page(l, preview=False, pg='home'):
   <details class="jtpl"><summary>{JCOPY[l][3]}</summary><pre id="jtpl-{l}">{html.escape(JOIN[l]['body'])}</pre><button type="button" class="copy" data-copy-from="jtpl-{l}" data-done="{JCOPY[l][2]}">{JCOPY[l][4]}</button></details></div>
 </div></section>
 
-<section id="{RDV_ANCHOR}" class="rdv"><div class="in rdv-grid">
+''',
+ 'rendez-vous':f'''<section id="{RDV_ANCHOR}" class="rdv"><div class="in rdv-grid">
   <div class="rdv-main">
     <p class="kicker">{R['k']}</p>
-    <h2>{R['h']}</h2>
+    <h1 class="h2">{R['h']}</h1>
     <p class="sub">{R['p']}</p>
     <p class="rdv-l" id="rdv-dl-{l}">{R['d']}</p>
     <div class="rdv-dates" role="group" aria-labelledby="rdv-dl-{l}" data-lang="{HTML_LANG[l]}"></div>
@@ -339,7 +348,6 @@ def page(l, preview=False, pg='home'):
     <p class="jalt">{JCOPY[l][0]} <bdi class="jmail">{JOIN_TO}</bdi> <button type="button" class="copy" data-copy="{JOIN_TO}" data-done="{JCOPY[l][2]}">{JCOPY[l][1]}</button></p>
   </div>
   <div class="rdv-qr">
-    <figure><img src="{up}img/qr/join-{l}.svg" alt="{R['q1']}" width="160" height="160" loading="lazy"><figcaption>{R['q1']}</figcaption></figure>
     <figure><img src="{up}img/qr/rdv-{l}.svg" alt="{R['q2']}" width="160" height="160" loading="lazy"><figcaption>{R['q2']}</figcaption></figure>
   </div>
 </div></section>
@@ -352,9 +360,7 @@ box.addEventListener('click',function(e){{var b=e.target.closest('.rdv-b');if(b)
 var tb=s.querySelector('.rdv-times');tb.addEventListener('click',function(e){{var b=e.target.closest('.rdv-b');if(b){{sel(tb,b);st=b.dataset.v;upd()}}}});
 var go=s.querySelector('.rdv-go'),msg=s.querySelector('.rdv-msg');
 function upd(){{if(sd&&st){{msg.textContent='';go.href='mailto:{JOIN_TO}?subject='+encodeURIComponent(go.dataset.subj+' – '+sd.split(' · ')[0]+' '+st)+'&body='+encodeURIComponent(go.dataset.body.replace('{{d}}',sd.split(' · ')[1]+' ('+sd.split(' · ')[0]+')').replace('{{t}}',st))}}}}
-go.addEventListener('click',function(e){{if(!(sd&&st)){{e.preventDefault();msg.textContent=go.dataset.pick}}}})}})();</script>
-
-''',
+go.addEventListener('click',function(e){{if(!(sd&&st)){{e.preventDefault();msg.textContent=go.dataset.pick}}}})}})();</script>''',
  'actions':f'''<section id="actions"><div class="in">
   <p class="kicker">{t['act_k']}</p>
   <h1 class="h2">{t['act_h']}</h1>
@@ -414,7 +420,6 @@ go.addEventListener('click',function(e){{if(!(sd&&st)){{e.preventDefault();msg.t
     <li><a href="{H('actualites')}">{t['m_news']}</a></li>
     <li><a href="{H('partenaires')}">{t['m_part']}</a></li>
     <li><a href="{H('contact')}">{t['m_contact']}</a></li>
-    <li><a href="{H(RDV_ANCHOR)}">{R['k']}</a></li>
     <li class="m-only"><a href="{FORM[l]}"{FT}>{t['u_support']}</a></li>
   </ul></nav>
 </div></div>
@@ -432,7 +437,7 @@ go.addEventListener('click',function(e){{if(!(sd&&st)){{e.preventDefault();msg.t
   <div id="contact">
     <h2>{t['ct_k']}</h2>
     <p>{t['ct_mail']}{SEP}<bdi><a href="mailto:ahaparis@outlook.com">ahaparis@outlook.com</a></bdi></p>
-    <p><a href="{H(RDV_ANCHOR)}">{R['q2']} →</a></p>
+    <p><a href="#qrbox" class="qr-open" aria-haspopup="dialog">{QRL[l][0]}</a></p>
     <p class="cn">{t['ct_cn']}{SEP}<bdi><a href="mailto:aha.chine@qq.com">aha.chine@qq.com</a></bdi></p>
   </div>
   <div>
@@ -451,6 +456,13 @@ go.addEventListener('click',function(e){{if(!(sd&&st)){{e.preventDefault();msg.t
   <p><button type="button" class="copy" data-copy="{JOIN_TO}" data-done="{JCOPY[l][2]}">{JCOPY[l][1]}</button></p>
   <p><a href="{FORM[l]}"{FT}>{SUB[l][2]} →</a></p>
 </div></div>
+<div id="qrbox" class="subbox" role="dialog" aria-modal="true" aria-label="{QRL[l][0]}"><div class="subin qrin">
+  <a href="#" class="sub-x" aria-label="{SUB[l][3]}">×</a>
+  <img src="{up}img/qr/join-{l}.svg" alt="{QRL[l][0]}" width="200" height="200" loading="lazy">
+  <p><b>{QRL[l][0]}</b></p>
+  <p>{QRL[l][1]}</p>
+</div></div>
+<script>(function(){{var d=document.getElementById('qrbox');if(!d)return;function sh(o){{d.classList.toggle('open',o);if(!o&&location.hash==='#qrbox')history.replaceState(null,'',location.pathname+location.search)}}document.querySelectorAll('.qr-open').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();sh(true)}})}});d.querySelector('.sub-x').addEventListener('click',function(e){{e.preventDefault();sh(false)}});d.addEventListener('click',function(e){{if(e.target===d)sh(false)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')sh(false)}})}})();</script>
 <script>(function(){{var d=document.getElementById('sub');if(!d)return;function sh(o){{d.classList.toggle('open',o);if(!o&&location.hash==='#sub')history.replaceState(null,'',location.pathname+location.search)}}document.querySelectorAll('.sub-open').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();sh(true)}})}});d.querySelector('.sub-x').addEventListener('click',function(e){{e.preventDefault();sh(false)}});d.addEventListener('click',function(e){{if(e.target===d)sh(false)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')sh(false)}})}})();</script>
 <script>(function(){{function cp(t){{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){{return fb(t)}});return Promise.resolve(fb(t))}}function fb(t){{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{{document.execCommand('copy')}}catch(e){{}}document.body.removeChild(a)}}
 document.querySelectorAll('button.copy').forEach(function(b){{b.addEventListener('click',function(){{var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent,o=b.textContent;cp(t).then(function(){{b.textContent=b.dataset.done;setTimeout(function(){{b.textContent=o}},2000)}})}})}})}})();</script>
@@ -498,7 +510,7 @@ def main():
         print('wrote',p)
     if not preview:
         sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        for pg in PAGES:
+        for pg in PUBLIC:
           alts=''.join(f'    <xhtml:link rel="alternate" hreflang="{HTML_LANG[x]}" href="{url(x,pg)}"/>\n' for x in LANGS)+f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url("fr",pg)}"/>\n'
           for l in LANGS: sm+=f'  <url>\n    <loc>{url(l,pg)}</loc>\n{alts}  </url>\n'
         sm+=f'  <url><loc>{BASE}mentions-legales.html</loc></url>\n</urlset>\n'

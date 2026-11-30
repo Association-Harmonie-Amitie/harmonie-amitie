@@ -249,3 +249,5 @@ picture{display:contents}
 .rdv-qr img{display:block;width:160px;height:160px}
 .rdv-qr figcaption{margin-top:.4rem;font:600 .85rem var(--f-body);color:#14284b;max-width:160px}
 @media (max-width:760px){.rdv-grid{grid-template-columns:1fr}.rdv-qr{flex-direction:row;flex-wrap:wrap;justify-content:center}.rdv-qr img{width:130px;height:130px}}
+.qrin{text-align:center}.qrin img{display:block;margin:0 auto .6rem;width:200px;height:200px;background:#fff;padding:8px;border-radius:4px}
+.rdv-qr figcaption{color:#14284b}

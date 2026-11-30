@@ -277,6 +277,8 @@ picture{display:contents}
 .rdv-qr img{display:block;width:160px;height:160px}
 .rdv-qr figcaption{margin-top:.4rem;font:600 .85rem var(--f-body);color:#14284b;max-width:160px}
 @media (max-width:760px){.rdv-grid{grid-template-columns:1fr}.rdv-qr{flex-direction:row;flex-wrap:wrap;justify-content:center}.rdv-qr img{width:130px;height:130px}}
+.qrin{text-align:center}.qrin img{display:block;margin:0 auto .6rem;width:200px;height:200px;background:#fff;padding:8px;border-radius:4px}
+.rdv-qr figcaption{color:#14284b}
 
 </style>
 </head>
@@ -303,7 +305,6 @@ picture{display:contents}
     <li><a href="./#actualites">Новости</a></li>
     <li><a href="./#partenaires">Партнёры</a></li>
     <li><a href="./#contact">Контакты</a></li>
-    <li><a href="./#rendez-vous">Встречи</a></li>
     <li class="m-only"><a href="https://forms.cloud.microsoft/r/KjnPvXzNPx" target="_blank" rel="noopener">Поддержать нас</a></li>
   </ul></nav>
 </div></div>
@@ -344,7 +345,7 @@ picture{display:contents}
   <div id="contact">
     <h2>Контакты</h2>
     <p>Электронная почта: <bdi><a href="mailto:ahaparis@outlook.com">ahaparis@outlook.com</a></bdi></p>
-    <p><a href="./#rendez-vous">Записаться на встречу →</a></p>
+    <p><a href="#qrbox" class="qr-open" aria-haspopup="dialog">QR-код: вступить · связаться</a></p>
     <p class="cn">Представительство в Китае (Ухань): <bdi><a href="mailto:aha.chine@qq.com">aha.chine@qq.com</a></bdi></p>
   </div>
   <div>
@@ -363,6 +364,13 @@ picture{display:contents}
   <p><button type="button" class="copy" data-copy="ahaparis@outlook.com" data-done="Скопировано">Скопировать адрес</button></p>
   <p><a href="https://forms.cloud.microsoft/r/KjnPvXzNPx" target="_blank" rel="noopener">или заполните онлайн-форму →</a></p>
 </div></div>
+<div id="qrbox" class="subbox" role="dialog" aria-modal="true" aria-label="QR-код: вступить · связаться"><div class="subin qrin">
+  <a href="#" class="sub-x" aria-label="Закрыть">×</a>
+  <img src="../img/qr/join-ru.svg" alt="QR-код: вступить · связаться" width="200" height="200" loading="lazy">
+  <p><b>QR-код: вступить · связаться</b></p>
+  <p>Отсканируйте телефоном, чтобы открыть форму вступления и связи.</p>
+</div></div>
+<script>(function(){var d=document.getElementById('qrbox');if(!d)return;function sh(o){d.classList.toggle('open',o);if(!o&&location.hash==='#qrbox')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.qr-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();sh(true)})});d.querySelector('.sub-x').addEventListener('click',function(e){e.preventDefault();sh(false)});d.addEventListener('click',function(e){if(e.target===d)sh(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')sh(false)})})();</script>
 <script>(function(){var d=document.getElementById('sub');if(!d)return;function sh(o){d.classList.toggle('open',o);if(!o&&location.hash==='#sub')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.sub-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();sh(true)})});d.querySelector('.sub-x').addEventListener('click',function(e){e.preventDefault();sh(false)});d.addEventListener('click',function(e){if(e.target===d)sh(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')sh(false)})})();</script>
 <script>(function(){function cp(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){return fb(t)});return Promise.resolve(fb(t))}function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent,o=b.textContent;cp(t).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=o},2000)})})})})();</script>

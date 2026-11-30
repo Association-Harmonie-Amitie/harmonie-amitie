@@ -6,7 +6,7 @@ import segno
 from generate import FORM, url, LANGS, RDV_ANCHOR
 ROOT=os.path.dirname(HERE); OUT=os.path.join(ROOT,'img','qr'); os.makedirs(OUT,exist_ok=True)
 NAVY='#14284b'
-def targets(l): return {'join':FORM[l], 'rdv':url(l)+'?utm_source=qr&utm_campaign=rdv-2026-12#'+RDV_ANCHOR}
+def targets(l): return {'join':FORM[l], 'rdv':url(l,'rendez-vous')+'?utm_source=qr&utm_campaign=rdv-2026-12'}
 for l in LANGS:
     for k,u in targets(l).items():
         q=segno.make(u,error='m')

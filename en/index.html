@@ -278,6 +278,8 @@ picture{display:contents}
 .rdv-qr img{display:block;width:160px;height:160px}
 .rdv-qr figcaption{margin-top:.4rem;font:600 .85rem var(--f-body);color:#14284b;max-width:160px}
 @media (max-width:760px){.rdv-grid{grid-template-columns:1fr}.rdv-qr{flex-direction:row;flex-wrap:wrap;justify-content:center}.rdv-qr img{width:130px;height:130px}}
+.qrin{text-align:center}.qrin img{display:block;margin:0 auto .6rem;width:200px;height:200px;background:#fff;padding:8px;border-radius:4px}
+.rdv-qr figcaption{color:#14284b}
 
 </style>
 </head>
@@ -304,7 +306,6 @@ picture{display:contents}
     <li><a href="#actualites">News</a></li>
     <li><a href="#partenaires">Partners</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#rendez-vous">Appointments</a></li>
     <li class="m-only"><a href="https://forms.cloud.microsoft/r/ZvukM4AueZ" target="_blank" rel="noopener">Support us</a></li>
   </ul></nav>
 </div></div>
@@ -388,45 +389,6 @@ I agree that the association may use this data to manage my membership.
 </pre><button type="button" class="copy" data-copy-from="jtpl-en" data-done="Copied">Copy template</button></details></div>
 </div></section>
 
-<section id="rendez-vous" class="rdv"><div class="in rdv-grid">
-  <div class="rdv-main">
-    <p class="kicker">Appointments</p>
-    <h2>Book a meeting with us</h2>
-    <p class="sub">Monday and Wednesday afternoons, 3 to 6 pm (Paris time), in 30-minute slots, in person, by phone or by video. Choose a date and a time and we will confirm by email.</p>
-    <p class="rdv-l" id="rdv-dl-en">1. Choose a date</p>
-    <div class="rdv-dates" role="group" aria-labelledby="rdv-dl-en" data-lang="en"></div>
-    <p class="rdv-l" id="rdv-tl-en">2. Choose a time</p>
-    <div class="rdv-times" role="group" aria-labelledby="rdv-tl-en"><button type="button" class="rdv-b" aria-pressed="false" data-v="15:00–15:30">15:00–15:30</button><button type="button" class="rdv-b" aria-pressed="false" data-v="15:30–16:00">15:30–16:00</button><button type="button" class="rdv-b" aria-pressed="false" data-v="16:00–16:30">16:00–16:30</button><button type="button" class="rdv-b" aria-pressed="false" data-v="16:30–17:00">16:30–17:00</button><button type="button" class="rdv-b" aria-pressed="false" data-v="17:00–17:30">17:00–17:30</button><button type="button" class="rdv-b" aria-pressed="false" data-v="17:30–18:00">17:30–18:00</button></div>
-    <p><a class="btn btn-red rdv-go" data-gc="rdv-email" href="mailto:ahaparis@outlook.com" data-pick="Please choose a date and a time first" data-subj="Meeting request" data-body="Hello,
-
-I would like to book a meeting with the Association Harmonie d&#x27;Amitié.
-
-Date: {d}
-Time: {t} (Paris time)
-Format (in person / phone / video):
-Full name:
-Contact details:
-Purpose:
-">Send the request</a> <span class="rdv-msg" role="status" aria-live="polite"></span></p>
-    <p class="rdv-n">Your email program opens with the request already filled in: just add your name and the purpose. This information is used only to arrange the meeting.</p>
-    <p class="jalt">Or write to us at <bdi class="jmail">ahaparis@outlook.com</bdi> <button type="button" class="copy" data-copy="ahaparis@outlook.com" data-done="Copied">Copy address</button></p>
-  </div>
-  <div class="rdv-qr">
-    <figure><img src="../img/qr/join-en.svg" alt="Join · contact us" width="160" height="160" loading="lazy"><figcaption>Join · contact us</figcaption></figure>
-    <figure><img src="../img/qr/rdv-en.svg" alt="Book a meeting" width="160" height="160" loading="lazy"><figcaption>Book a meeting</figcaption></figure>
-  </div>
-</div></section>
-<script>(function(){var s=document.getElementById('rendez-vous');if(!s)return;var D=[1, 3],C=["2027-03-29", "2027-05-17"],W=3,box=s.querySelector('.rdv-dates'),lg=box.dataset.lang,
-fmt=new Intl.DateTimeFormat(lg,{weekday:'long',day:'numeric',month:'long'}),now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),end=new Date(d.getTime()+W*7*864e5),sd='',st='';
-function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
-for(;d<end;d.setDate(d.getDate()+1)){if(D.indexOf(d.getDay())<0||C.indexOf(iso(d))>=0)continue;var b=document.createElement('button');b.type='button';b.className='rdv-b';b.setAttribute('aria-pressed','false');b.dataset.v=iso(d)+' · '+fmt.format(d);b.textContent=fmt.format(d);box.appendChild(b)}
-function sel(g,b){g.querySelectorAll('.rdv-b').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
-box.addEventListener('click',function(e){var b=e.target.closest('.rdv-b');if(b){sel(box,b);sd=b.dataset.v;upd()}});
-var tb=s.querySelector('.rdv-times');tb.addEventListener('click',function(e){var b=e.target.closest('.rdv-b');if(b){sel(tb,b);st=b.dataset.v;upd()}});
-var go=s.querySelector('.rdv-go'),msg=s.querySelector('.rdv-msg');
-function upd(){if(sd&&st){msg.textContent='';go.href='mailto:ahaparis@outlook.com?subject='+encodeURIComponent(go.dataset.subj+' – '+sd.split(' · ')[0]+' '+st)+'&body='+encodeURIComponent(go.dataset.body.replace('{d}',sd.split(' · ')[1]+' ('+sd.split(' · ')[0]+')').replace('{t}',st))}}
-go.addEventListener('click',function(e){if(!(sd&&st)){e.preventDefault();msg.textContent=go.dataset.pick}})})();</script>
-
 
 </main>
 
@@ -438,7 +400,7 @@ go.addEventListener('click',function(e){if(!(sd&&st)){e.preventDefault();msg.tex
   <div id="contact">
     <h2>Contact</h2>
     <p>E-mail: <bdi><a href="mailto:ahaparis@outlook.com">ahaparis@outlook.com</a></bdi></p>
-    <p><a href="#rendez-vous">Book a meeting →</a></p>
+    <p><a href="#qrbox" class="qr-open" aria-haspopup="dialog">QR code: join · contact us</a></p>
     <p class="cn">Office in China (Wuhan): <bdi><a href="mailto:aha.chine@qq.com">aha.chine@qq.com</a></bdi></p>
   </div>
   <div>
@@ -457,6 +419,13 @@ go.addEventListener('click',function(e){if(!(sd&&st)){e.preventDefault();msg.tex
   <p><button type="button" class="copy" data-copy="ahaparis@outlook.com" data-done="Copied">Copy address</button></p>
   <p><a href="https://forms.cloud.microsoft/r/ZvukM4AueZ" target="_blank" rel="noopener">or fill in the online form →</a></p>
 </div></div>
+<div id="qrbox" class="subbox" role="dialog" aria-modal="true" aria-label="QR code: join · contact us"><div class="subin qrin">
+  <a href="#" class="sub-x" aria-label="Close">×</a>
+  <img src="../img/qr/join-en.svg" alt="QR code: join · contact us" width="200" height="200" loading="lazy">
+  <p><b>QR code: join · contact us</b></p>
+  <p>Scan with your phone to open the membership and contact form.</p>
+</div></div>
+<script>(function(){var d=document.getElementById('qrbox');if(!d)return;function sh(o){d.classList.toggle('open',o);if(!o&&location.hash==='#qrbox')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.qr-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();sh(true)})});d.querySelector('.sub-x').addEventListener('click',function(e){e.preventDefault();sh(false)});d.addEventListener('click',function(e){if(e.target===d)sh(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')sh(false)})})();</script>
 <script>(function(){var d=document.getElementById('sub');if(!d)return;function sh(o){d.classList.toggle('open',o);if(!o&&location.hash==='#sub')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.sub-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();sh(true)})});d.querySelector('.sub-x').addEventListener('click',function(e){e.preventDefault();sh(false)});d.addEventListener('click',function(e){if(e.target===d)sh(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')sh(false)})})();</script>
 <script>(function(){function cp(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){return fb(t)});return Promise.resolve(fb(t))}function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
 document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.copy||document.getElementById(b.dataset.copyFrom).textContent,o=b.textContent;cp(t).then(function(){b.textContent=b.dataset.done;setTimeout(function(){b.textContent=o},2000)})})})})();</script>
