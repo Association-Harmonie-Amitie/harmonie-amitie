@@ -261,6 +261,13 @@ picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
 
+/* gouvernance: intro text + honorary presidents photo */
+.gov-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.gov-top .sub{margin-bottom:0}
+.gov-pic{margin:0}
+.gov-pic img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(20,30,60,.12)}
+@media (max-width:820px){.gov-top{grid-template-columns:1fr;gap:1.5rem}}
+
 </style>
 </head>
 <body>
@@ -293,9 +300,12 @@ picture{display:contents}
 
 <main>
 <section class="mission" id="gouvernance"><div class="in">
+  <div class="gov-top"><div>
   <p class="kicker">Руководство</p>
   <h1 class="h2">Почётные президенты и исполнительный президент</h1>
   <p class="sub">Созданная в конце 2023 года благодаря дружбе и наставнической поддержке двух почётных президентов, A.H.A. продолжает дело Association Internationale La Voix de la Compassion, членом которой является её президент, и продолжает её поддерживать. Каждый проект до начала работы представляется на рассмотрение двум почётным президентам.</p>
+  </div>
+  <figure class="gov-pic"><picture><source srcset="../img/honorary-presidents.webp" type="image/webp"><img src="../img/honorary-presidents.jpg" alt="Два почётных президента — г-н Charles-Henri d&#x27;ARAGON и г-жа CHOW Ching Ling" width="960" height="720" decoding="async"></picture></figure></div>
   <blockquote class="values"><p>Вокруг общих ценностей мира, дружбы и любви мы объединяем всех, кому они близки: молодые и старшие, Восток и Запад, традиции и новые знания дополняют друг друга, и из этой встречи рождается гармония. Мы поддерживаем молодёжь, заботимся о старшем поколении и помогаем друг другу через культурный обмен — в верном ритме и надолго.</p><p class="last">Из наших различий рождается гармония.</p></blockquote>
   <div class="people">
     <div class="person"><h2>Г-н Charles-Henri d'ARAGON</h2><p class="role">Почётный полномочный министр</p><p>Бывший посол Франции в Кувейте, Сирии, Саудовской Аравии и Люксембурге, затем посол Суверенного Мальтийского ордена в Ливане. Офицер ордена Почётного легиона.</p></div>

@@ -261,6 +261,13 @@ picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
 
+/* gouvernance: intro text + honorary presidents photo */
+.gov-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.gov-top .sub{margin-bottom:0}
+.gov-pic{margin:0}
+.gov-pic img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(20,30,60,.12)}
+@media (max-width:820px){.gov-top{grid-template-columns:1fr;gap:1.5rem}}
+
 </style>
 </head>
 <body>
@@ -293,9 +300,12 @@ picture{display:contents}
 
 <main>
 <section class="mission" id="gouvernance"><div class="in">
+  <div class="gov-top"><div>
   <p class="kicker">Gobernanza</p>
   <h1 class="h2">Presidentes de honor y Presidente ejecutivo</h1>
   <p class="sub">Creada a finales de 2023 gracias a la amistad y al apoyo generoso de sus dos Presidentes de honor, la A.H.A. prolonga el compromiso de la Association Internationale La Voix de la Compassion, de la que su Presidenta es miembro, y sigue apoyándola. Cada proyecto se somete a la opinión de los dos Presidentes de honor antes de ponerse en marcha.</p>
+  </div>
+  <figure class="gov-pic"><picture><source srcset="../img/honorary-presidents.webp" type="image/webp"><img src="../img/honorary-presidents.jpg" alt="Los dos Presidentes de honor, el Sr. Charles-Henri d&#x27;ARAGON y la Sra. CHOW Ching Ling" width="960" height="720" decoding="async"></picture></figure></div>
   <blockquote class="values"><p>En torno a valores compartidos de paz, amistad y amor, reunimos a quienes se reconocen en ellos: jóvenes y mayores, Oriente y Occidente, tradición y nuevos saberes se complementan, y de su encuentro nace la armonía. Acompañamos a los jóvenes, cuidamos de nuestros mayores y nos ayudamos mutuamente a través del intercambio cultural, al ritmo adecuado y de forma duradera.</p><p class="last">De nuestras diferencias nace la armonía.</p></blockquote>
   <div class="people">
     <div class="person"><h2>Sr. Charles-Henri d'ARAGON</h2><p class="role">Ministro plenipotenciario honorario</p><p>Antiguo embajador de Francia en Kuwait, Siria, Arabia Saudí y Luxemburgo, y después embajador de la Soberana Orden de Malta en el Líbano. Oficial de la Legión de Honor.</p></div>

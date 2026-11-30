@@ -38,6 +38,12 @@ ONGOING={
 }
 FIGS=['2023','2','40','2','6']
 # alt text for the Saint-Louis-en-l'Ile concert photo (card "music")
+GOV_ALT={'fr':"Les deux Présidents d'honneur, M. Charles-Henri d'ARAGON et Mme CHOW Ching Ling",
+ 'zh':"两位荣誉主席 Charles-Henri d'ARAGON 先生与周勤龄先生",
+ 'en':"The two Honorary Presidents, Mr Charles-Henri d'ARAGON and Ms CHOW Ching Ling",
+ 'es':"Los dos Presidentes de honor, el Sr. Charles-Henri d'ARAGON y la Sra. CHOW Ching Ling",
+ 'ru':"Два почётных президента — г-н Charles-Henri d'ARAGON и г-жа CHOW Ching Ling",
+ 'ar':"الرئيسان الفخريان، السيد ⁦Charles-Henri d'ARAGON⁩ والسيدة ⁦CHOW Ching Ling⁩"}
 C2_ALT={'fr':"Le public d'un concert à l'église Saint-Louis-en-l'Île, à Paris",
         'zh':'巴黎圣路易岛教堂音乐会现场的观众',
         'en':"The audience at a concert in the church of Saint-Louis-en-l'Île, Paris",
@@ -290,9 +296,12 @@ def page(l, preview=False, pg='home'):
   <p class="asof">{t['asof']}</p>
 </div></section>''',
  'gouvernance':f'''<section class="mission" id="gouvernance"><div class="in">
+  <div class="gov-top"><div>
   <p class="kicker">{t['gov_k']}</p>
   <h1 class="h2">{t['gov_h']}</h1>
   <p class="sub">{t['gov_sub']}</p>
+  </div>
+  <figure class="gov-pic"><picture><source srcset="{up}img/honorary-presidents.webp" type="image/webp"><img src="{up}img/honorary-presidents.jpg" alt="{html.escape(GOV_ALT[l],quote=True)}" width="960" height="720" decoding="async"></picture></figure></div>
   <blockquote class="values"><p>{t['mis_q']}</p><p class="last">{t['mis_last']}</p></blockquote>
   <div class="people">
     <div class="person"><h3>{t['p1_n']}</h3><p class="role">{t['p1_r']}</p><p>{t['p1_p']}</p></div>

@@ -262,6 +262,13 @@ picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
 
+/* gouvernance: intro text + honorary presidents photo */
+.gov-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.gov-top .sub{margin-bottom:0}
+.gov-pic{margin:0}
+.gov-pic img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 1px 3px rgba(20,30,60,.12)}
+@media (max-width:820px){.gov-top{grid-template-columns:1fr;gap:1.5rem}}
+
 </style>
 </head>
 <body>
@@ -294,9 +301,12 @@ picture{display:contents}
 
 <main>
 <section class="mission" id="gouvernance"><div class="in">
+  <div class="gov-top"><div>
   <p class="kicker">الحوكمة</p>
   <h1 class="h2">الرئيسان الفخريان والرئيس التنفيذي</h1>
   <p class="sub">تأسست الجمعية أواخر عام 2023 بفضل صداقة رئيسَيها الفخريين ودعمهما الكريم، وهي تواصل التزام جمعية «⁦La Voix de la Compassion⁩» الدولية التي تنتمي إليها رئيستها، وتستمر في دعمها. ويُعرض كل مشروع على الرئيسَين الفخريين لإبداء الرأي قبل تنفيذه.</p>
+  </div>
+  <figure class="gov-pic"><picture><source srcset="../img/honorary-presidents.webp" type="image/webp"><img src="../img/honorary-presidents.jpg" alt="الرئيسان الفخريان، السيد ⁦Charles-Henri d&#x27;ARAGON⁩ والسيدة ⁦CHOW Ching Ling⁩" width="960" height="720" decoding="async"></picture></figure></div>
   <blockquote class="values"><p>حول قيم مشتركة من السلام والصداقة والمحبة، نجمع كل من يجد نفسه فيها: الشباب والكبار، الشرق والغرب، التراث والمعارف الجديدة يكمّل بعضها بعضًا، ومن لقائها يولد الوئام. نرافق الشباب، ونرعى كبارنا، ونتعاون من خلال التبادل الثقافي، بخطى متأنية وعلى المدى الطويل.</p><p class="last">من اختلافنا يولد الوئام.</p></blockquote>
   <div class="people">
     <div class="person"><h2>السيد Charles-Henri d'ARAGON</h2><p class="role">وزير مفوّض فخري</p><p>سفير فرنسا السابق لدى الكويت وسوريا والمملكة العربية السعودية ولوكسمبورغ، ثم سفير منظمة مالطا ذات السيادة لدى لبنان. ضابط في وسام جوقة الشرف.</p></div>
