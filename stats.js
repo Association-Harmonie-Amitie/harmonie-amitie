@@ -23,9 +23,9 @@
     var h = a.getAttribute('href') || '';
     if (a.matches('button.copy')) return ev((a.dataset.copyFrom ? 'copie-modele' : 'copie-email') + '/' + L);
     if (a.classList.contains('sub-open')) return ev('abonnement-fenetre/' + L);
+    if (a.dataset.gc && /^rdv|^rendez-vous/.test(a.dataset.gc) || /bookings|calendly\.com|cal\.com|zcal\.co|doodle\.com/i.test(h)) return ev('rendez-vous/' + (a.dataset.gc || 'reservation') + '/' + L);
     if (/^mailto:/i.test(h)) return ev('email/' + h.slice(7).split('@')[0] + '/' + L);
     if (a.closest('.langs') && a.getAttribute('hreflang')) return ev('langue/' + L + '-vers-' + a.getAttribute('hreflang').slice(0, 2));
-    if (a.dataset.gc && /^rdv|^rendez-vous/.test(a.dataset.gc) || /bookings|calendly\.com|cal\.com|zcal\.co|doodle\.com/i.test(h)) return ev('rendez-vous/' + (a.dataset.gc || 'reservation') + '/' + L);
     if (/forms\.(cloud\.)?microsoft|forms\.office|forms\.gle/i.test(h)) return ev('formulaire/' + (a.dataset.gc || 'autre') + '/' + L);
     if (/^https?:/i.test(h) && a.host && a.host !== location.host) return ev('sortie/' + a.host.replace(/^www\./, ''));
   }, true);
