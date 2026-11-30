@@ -92,6 +92,50 @@ JCOPY={'zh':('或发邮件至','复制邮箱','已复制','查看申请模板','
 # Jardin de l'amitié / 友谊花园: friends and partner companies, ONLY with signed consent form on file.
 # entry: dict(name='...', line={'fr':'...','zh':'...'}, url='https://...' or None)  (≤40 words, no personal contact data)
 FRIENDS=[]
+# Appointment requests (Mon/Wed 15:00-18:00 Paris time, 30-min slots) + QR codes. DRAFT 2026-11-30, awaiting the Présidente's approval.
+RDV_ANCHOR='rendez-vous'
+RDV_DAYS=[1,3]            # JS getDay(): Monday, Wednesday
+RDV_SLOTS=['15:00','15:30','16:00','16:30','17:00','17:30']   # last slot ends at 18:00
+RDV_WEEKS=3               # dates offered ahead
+RDV_CLOSED=['2027-03-29','2027-05-17']  # French public holidays falling on Mon/Wed (Easter Monday, Whit Monday 2027); add closures here
+RDV={
+ 'zh':dict(k='预约面谈',h='预约与我们见面',
+   p='每周一、周三下午 15:00–18:00（巴黎时间），每次 30 分钟，可面谈、电话或视频。请选择日期和时间，我们会通过邮件确认。',
+   d='1. 选择日期',t='2. 选择时间',b='发送预约邮件',pick='请先选择日期和时间',
+   n='点击后会打开您的邮件程序，预约内容已填好，补充姓名和事由即可。信息仅用于安排本次会面。',
+   q1='扫码入会 · 联系',q2='扫码预约',subj='预约面谈',
+   body='您好：\n\n我希望预约与和谊协会见面。\n\n日期：{d}\n时间：{t}（巴黎时间）\n方式（面谈 / 电话 / 视频）：\n姓名：\n联系方式：\n事由：\n'),
+ 'fr':dict(k='Rendez-vous',h='Prendre rendez-vous avec nous',
+   p="Le lundi et le mercredi après-midi, de 15 h à 18 h (heure de Paris), par créneaux de 30 minutes, en personne, par téléphone ou en visio. Choisissez une date et une heure : nous vous confirmons par e-mail.",
+   d='1. Choisir une date',t='2. Choisir une heure',b='Envoyer la demande',pick="Choisissez d'abord une date et une heure",
+   n="Votre messagerie s'ouvre avec la demande déjà remplie : ajoutez votre nom et l'objet. Ces informations servent uniquement à organiser le rendez-vous.",
+   q1='Adhérer · nous contacter',q2='Prendre rendez-vous',subj='Demande de rendez-vous',
+   body="Bonjour,\n\nJe souhaite prendre rendez-vous avec l'Association Harmonie d'Amitié.\n\nDate : {d}\nHeure : {t} (heure de Paris)\nFormat (en personne / téléphone / visio) :\nNom et prénom :\nCoordonnées :\nObjet :\n"),
+ 'en':dict(k='Appointments',h='Book a meeting with us',
+   p="Monday and Wednesday afternoons, 3 to 6 pm (Paris time), in 30-minute slots, in person, by phone or by video. Choose a date and a time and we will confirm by email.",
+   d='1. Choose a date',t='2. Choose a time',b='Send the request',pick='Please choose a date and a time first',
+   n="Your email program opens with the request already filled in: just add your name and the purpose. This information is used only to arrange the meeting.",
+   q1='Join · contact us',q2='Book a meeting',subj='Meeting request',
+   body="Hello,\n\nI would like to book a meeting with the Association Harmonie d'Amitié.\n\nDate: {d}\nTime: {t} (Paris time)\nFormat (in person / phone / video):\nFull name:\nContact details:\nPurpose:\n"),
+ 'es':dict(k='Citas',h='Pida una cita con nosotros',
+   p="Lunes y miércoles por la tarde, de 15:00 a 18:00 (hora de París), en franjas de 30 minutos, en persona, por teléfono o por videollamada. Elija una fecha y una hora y le confirmaremos por correo electrónico.",
+   d='1. Elegir una fecha',t='2. Elegir una hora',b='Enviar la solicitud',pick='Elija primero una fecha y una hora',
+   n="Se abrirá su programa de correo con la solicitud ya rellenada: solo añada su nombre y el motivo. Estos datos se usan únicamente para organizar la cita.",
+   q1='Hacerse socio · contacto',q2='Pedir una cita',subj='Solicitud de cita',
+   body="Hola:\n\nDeseo pedir una cita con la Association Harmonie d'Amitié.\n\nFecha: {d}\nHora: {t} (hora de París)\nModalidad (en persona / teléfono / videollamada):\nNombre y apellidos:\nDatos de contacto:\nMotivo:\n"),
+ 'ru':dict(k='Встречи',h='Запишитесь на встречу с нами',
+   p="По понедельникам и средам с 15:00 до 18:00 (по парижскому времени), по 30 минут, лично, по телефону или по видеосвязи. Выберите дату и время, и мы подтвердим встречу по электронной почте.",
+   d='1. Выберите дату',t='2. Выберите время',b='Отправить запрос',pick='Сначала выберите дату и время',
+   n="Откроется ваша почтовая программа с уже заполненным запросом: добавьте только имя и цель встречи. Эти данные используются только для организации встречи.",
+   q1='Вступить · связаться',q2='Записаться на встречу',subj='Запрос на встречу',
+   body="Здравствуйте!\n\nЯ хотел(а) бы записаться на встречу с Association Harmonie d'Amitié.\n\nДата: {d}\nВремя: {t} (по парижскому времени)\nФормат (лично / по телефону / по видеосвязи):\nИмя и фамилия:\nКонтакты:\nЦель встречи:\n"),
+ 'ar':dict(k='المواعيد',h='احجزوا موعدًا معنا',
+   p="أيام الاثنين والأربعاء بعد الظهر، من الساعة 15:00 إلى 18:00 (بتوقيت باريس)، لمدة 30 دقيقة لكل موعد، حضوريًا أو عبر الهاتف أو الفيديو. اختاروا التاريخ والوقت وسنؤكد الموعد بالبريد الإلكتروني.",
+   d='1. اختاروا التاريخ',t='2. اختاروا الوقت',b='إرسال الطلب',pick='يرجى اختيار التاريخ والوقت أولًا',
+   n="سيُفتح برنامج البريد لديكم والطلب مملوء مسبقًا: أضيفوا الاسم وموضوع اللقاء فقط. تُستخدم هذه المعلومات لتنظيم الموعد فقط.",
+   q1='الانضمام · التواصل',q2='حجز موعد',subj='طلب موعد',
+   body="مرحبًا،\n\nأرغب في حجز موعد مع Association Harmonie d'Amitié.\n\nالتاريخ: {d}\nالوقت: {t} (بتوقيت باريس)\nالطريقة (حضوريًا / هاتف / فيديو):\nالاسم الكامل:\nوسيلة التواصل:\nالموضوع:\n"),
+}
 # cookieless audience measurement: set to the GoatCounter site code once the association has created its account (e.g. 'harmonie-amitie'); '' = off
 GOATCOUNTER='harmonie-amitie'
 HEART='<svg class="ico" viewBox="0 0 24 24" width="64" height="64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>'
@@ -237,6 +281,10 @@ def page(l, preview=False, pg='home'):
   <p class="sub">{t['fr_p']}</p>
   <ul class="partners" style="margin-top:1.5rem">{friends}</ul>
 </div></section>''' if FRIENDS else '')
+    R={k:html.escape(v,quote=False) for k,v in RDV[l].items()}
+    a_pick=html.escape(RDV[l]['pick'],quote=True); a_subj=html.escape(RDV[l]['subj'],quote=True); a_body=html.escape(RDV[l]['body'],quote=True)
+    slots=''.join(f'<button type="button" class="rdv-b" aria-pressed="false" data-v="{x}–{RDV_SLOTS[i+1] if i+1<len(RDV_SLOTS) else "18:00"}">{x}–{RDV_SLOTS[i+1] if i+1<len(RDV_SLOTS) else "18:00"}</button>' for i,x in enumerate(RDV_SLOTS))
+    closed=json.dumps(RDV_CLOSED)
     MAINS={'home':f'''<section class="mission" id="association"><div class="in grid">
   <div>
     <p class="kicker">{t['mis_k']}</p>
@@ -276,6 +324,35 @@ def page(l, preview=False, pg='home'):
   <p class="jalt">{JCOPY[l][0]} <bdi class="jmail">{JOIN_TO}</bdi> <button type="button" class="copy" data-copy="{JOIN_TO}" data-done="{JCOPY[l][2]}">{JCOPY[l][1]}</button></p>
   <details class="jtpl"><summary>{JCOPY[l][3]}</summary><pre id="jtpl-{l}">{html.escape(JOIN[l]['body'])}</pre><button type="button" class="copy" data-copy-from="jtpl-{l}" data-done="{JCOPY[l][2]}">{JCOPY[l][4]}</button></details></div>
 </div></section>
+
+<section id="{RDV_ANCHOR}" class="rdv"><div class="in rdv-grid">
+  <div class="rdv-main">
+    <p class="kicker">{R['k']}</p>
+    <h2>{R['h']}</h2>
+    <p class="sub">{R['p']}</p>
+    <p class="rdv-l" id="rdv-dl-{l}">{R['d']}</p>
+    <div class="rdv-dates" role="group" aria-labelledby="rdv-dl-{l}" data-lang="{HTML_LANG[l]}"></div>
+    <p class="rdv-l" id="rdv-tl-{l}">{R['t']}</p>
+    <div class="rdv-times" role="group" aria-labelledby="rdv-tl-{l}">{slots}</div>
+    <p><a class="btn btn-red rdv-go" href="mailto:{JOIN_TO}" data-pick="{a_pick}" data-subj="{a_subj}" data-body="{a_body}">{R['b']}</a> <span class="rdv-msg" role="status" aria-live="polite"></span></p>
+    <p class="rdv-n">{R['n']}</p>
+    <p class="jalt">{JCOPY[l][0]} <bdi class="jmail">{JOIN_TO}</bdi> <button type="button" class="copy" data-copy="{JOIN_TO}" data-done="{JCOPY[l][2]}">{JCOPY[l][1]}</button></p>
+  </div>
+  <div class="rdv-qr">
+    <figure><img src="{up}img/qr/join-{l}.svg" alt="{R['q1']}" width="160" height="160" loading="lazy"><figcaption>{R['q1']}</figcaption></figure>
+    <figure><img src="{up}img/qr/rdv-{l}.svg" alt="{R['q2']}" width="160" height="160" loading="lazy"><figcaption>{R['q2']}</figcaption></figure>
+  </div>
+</div></section>
+<script>(function(){{var s=document.getElementById('{RDV_ANCHOR}');if(!s)return;var D={RDV_DAYS},C={closed},W={RDV_WEEKS},box=s.querySelector('.rdv-dates'),lg=box.dataset.lang,
+fmt=new Intl.DateTimeFormat(lg,{{weekday:'long',day:'numeric',month:'long'}}),now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),end=new Date(d.getTime()+W*7*864e5),sd='',st='';
+function iso(x){{return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}}
+for(;d<end;d.setDate(d.getDate()+1)){{if(D.indexOf(d.getDay())<0||C.indexOf(iso(d))>=0)continue;var b=document.createElement('button');b.type='button';b.className='rdv-b';b.setAttribute('aria-pressed','false');b.dataset.v=iso(d)+' · '+fmt.format(d);b.textContent=fmt.format(d);box.appendChild(b)}}
+function sel(g,b){{g.querySelectorAll('.rdv-b').forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}})}}
+box.addEventListener('click',function(e){{var b=e.target.closest('.rdv-b');if(b){{sel(box,b);sd=b.dataset.v;upd()}}}});
+var tb=s.querySelector('.rdv-times');tb.addEventListener('click',function(e){{var b=e.target.closest('.rdv-b');if(b){{sel(tb,b);st=b.dataset.v;upd()}}}});
+var go=s.querySelector('.rdv-go'),msg=s.querySelector('.rdv-msg');
+function upd(){{if(sd&&st){{msg.textContent='';go.href='mailto:{JOIN_TO}?subject='+encodeURIComponent(go.dataset.subj+' – '+sd.split(' · ')[0]+' '+st)+'&body='+encodeURIComponent(go.dataset.body.replace('{{d}}',sd.split(' · ')[1]+' ('+sd.split(' · ')[0]+')').replace('{{t}}',st))}}}}
+go.addEventListener('click',function(e){{if(!(sd&&st)){{e.preventDefault();msg.textContent=go.dataset.pick}}}})}})();</script>
 
 ''',
  'actions':f'''<section id="actions"><div class="in">
@@ -337,6 +414,7 @@ def page(l, preview=False, pg='home'):
     <li><a href="{H('actualites')}">{t['m_news']}</a></li>
     <li><a href="{H('partenaires')}">{t['m_part']}</a></li>
     <li><a href="{H('contact')}">{t['m_contact']}</a></li>
+    <li><a href="{H(RDV_ANCHOR)}">{R['k']}</a></li>
     <li class="m-only"><a href="{FORM[l]}"{FT}>{t['u_support']}</a></li>
   </ul></nav>
 </div></div>
@@ -354,6 +432,7 @@ def page(l, preview=False, pg='home'):
   <div id="contact">
     <h2>{t['ct_k']}</h2>
     <p>{t['ct_mail']}{SEP}<bdi><a href="mailto:ahaparis@outlook.com">ahaparis@outlook.com</a></bdi></p>
+    <p><a href="{H(RDV_ANCHOR)}">{R['q2']} →</a></p>
     <p class="cn">{t['ct_cn']}{SEP}<bdi><a href="mailto:aha.chine@qq.com">aha.chine@qq.com</a></bdi></p>
   </div>
   <div>

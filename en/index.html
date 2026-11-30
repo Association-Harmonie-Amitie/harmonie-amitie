@@ -261,6 +261,23 @@ h1,h2,h3,h4,p,li,dd,b,a{overflow-wrap:break-word}
 picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
+/* appointment requests + QR codes (2026-11-30, draft) */
+.rdv-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.5rem;align-items:start}
+.rdv-l{font-weight:700;margin:1.2rem 0 .5rem;color:var(--ink)}
+.rdv-dates,.rdv-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.rdv-b{min-height:44px;padding:.45rem .9rem;font:600 .95rem var(--f-body);color:var(--navy);background:var(--paper);border:1.5px solid var(--line);border-radius:2px;cursor:pointer;text-transform:none}
+.rdv-b:hover{border-color:var(--navy)}
+.rdv-b[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.rdv .btn{margin-top:1.2rem;min-height:44px}
+.rdv-msg{display:inline-block;margin-inline-start:.6rem;color:var(--red);font-weight:600}
+.rdv-n,.rdv .jalt{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
+.rdv .jmail{font-weight:600;overflow-wrap:anywhere}
+.rdv .copy{min-height:32px;margin-inline-start:.35rem;padding:.2rem .7rem;font:600 .82rem var(--f-body);color:var(--navy);background:transparent;border:1px solid currentColor;border-radius:2px;cursor:pointer}
+.rdv-qr{display:flex;flex-direction:column;gap:1.25rem}
+.rdv-qr figure{margin:0;text-align:center;background:#fff;padding:.75rem;border:1px solid var(--line);border-radius:4px}
+.rdv-qr img{display:block;width:160px;height:160px}
+.rdv-qr figcaption{margin-top:.4rem;font:600 .85rem var(--f-body);color:#14284b;max-width:160px}
+@media (max-width:760px){.rdv-grid{grid-template-columns:1fr}.rdv-qr{flex-direction:row;flex-wrap:wrap;justify-content:center}.rdv-qr img{width:130px;height:130px}}
 
 </style>
 </head>
@@ -287,6 +304,7 @@ picture{display:contents}
     <li><a href="#actualites">News</a></li>
     <li><a href="#partenaires">Partners</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="#rendez-vous">Appointments</a></li>
     <li class="m-only"><a href="https://forms.cloud.microsoft/r/ZvukM4AueZ" target="_blank" rel="noopener">Support us</a></li>
   </ul></nav>
 </div></div>
@@ -370,6 +388,45 @@ I agree that the association may use this data to manage my membership.
 </pre><button type="button" class="copy" data-copy-from="jtpl-en" data-done="Copied">Copy template</button></details></div>
 </div></section>
 
+<section id="rendez-vous" class="rdv"><div class="in rdv-grid">
+  <div class="rdv-main">
+    <p class="kicker">Appointments</p>
+    <h2>Book a meeting with us</h2>
+    <p class="sub">Monday and Wednesday afternoons, 3 to 6 pm (Paris time), in 30-minute slots, in person, by phone or by video. Choose a date and a time and we will confirm by email.</p>
+    <p class="rdv-l" id="rdv-dl-en">1. Choose a date</p>
+    <div class="rdv-dates" role="group" aria-labelledby="rdv-dl-en" data-lang="en"></div>
+    <p class="rdv-l" id="rdv-tl-en">2. Choose a time</p>
+    <div class="rdv-times" role="group" aria-labelledby="rdv-tl-en"><button type="button" class="rdv-b" aria-pressed="false" data-v="15:00–15:30">15:00–15:30</button><button type="button" class="rdv-b" aria-pressed="false" data-v="15:30–16:00">15:30–16:00</button><button type="button" class="rdv-b" aria-pressed="false" data-v="16:00–16:30">16:00–16:30</button><button type="button" class="rdv-b" aria-pressed="false" data-v="16:30–17:00">16:30–17:00</button><button type="button" class="rdv-b" aria-pressed="false" data-v="17:00–17:30">17:00–17:30</button><button type="button" class="rdv-b" aria-pressed="false" data-v="17:30–18:00">17:30–18:00</button></div>
+    <p><a class="btn btn-red rdv-go" href="mailto:ahaparis@outlook.com" data-pick="Please choose a date and a time first" data-subj="Meeting request" data-body="Hello,
+
+I would like to book a meeting with the Association Harmonie d&#x27;Amitié.
+
+Date: {d}
+Time: {t} (Paris time)
+Format (in person / phone / video):
+Full name:
+Contact details:
+Purpose:
+">Send the request</a> <span class="rdv-msg" role="status" aria-live="polite"></span></p>
+    <p class="rdv-n">Your email program opens with the request already filled in: just add your name and the purpose. This information is used only to arrange the meeting.</p>
+    <p class="jalt">Or write to us at <bdi class="jmail">ahaparis@outlook.com</bdi> <button type="button" class="copy" data-copy="ahaparis@outlook.com" data-done="Copied">Copy address</button></p>
+  </div>
+  <div class="rdv-qr">
+    <figure><img src="../img/qr/join-en.svg" alt="Join · contact us" width="160" height="160" loading="lazy"><figcaption>Join · contact us</figcaption></figure>
+    <figure><img src="../img/qr/rdv-en.svg" alt="Book a meeting" width="160" height="160" loading="lazy"><figcaption>Book a meeting</figcaption></figure>
+  </div>
+</div></section>
+<script>(function(){var s=document.getElementById('rendez-vous');if(!s)return;var D=[1, 3],C=["2027-03-29", "2027-05-17"],W=3,box=s.querySelector('.rdv-dates'),lg=box.dataset.lang,
+fmt=new Intl.DateTimeFormat(lg,{weekday:'long',day:'numeric',month:'long'}),now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),end=new Date(d.getTime()+W*7*864e5),sd='',st='';
+function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)}
+for(;d<end;d.setDate(d.getDate()+1)){if(D.indexOf(d.getDay())<0||C.indexOf(iso(d))>=0)continue;var b=document.createElement('button');b.type='button';b.className='rdv-b';b.setAttribute('aria-pressed','false');b.dataset.v=iso(d)+' · '+fmt.format(d);b.textContent=fmt.format(d);box.appendChild(b)}
+function sel(g,b){g.querySelectorAll('.rdv-b').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+box.addEventListener('click',function(e){var b=e.target.closest('.rdv-b');if(b){sel(box,b);sd=b.dataset.v;upd()}});
+var tb=s.querySelector('.rdv-times');tb.addEventListener('click',function(e){var b=e.target.closest('.rdv-b');if(b){sel(tb,b);st=b.dataset.v;upd()}});
+var go=s.querySelector('.rdv-go'),msg=s.querySelector('.rdv-msg');
+function upd(){if(sd&&st){msg.textContent='';go.href='mailto:ahaparis@outlook.com?subject='+encodeURIComponent(go.dataset.subj+' – '+sd.split(' · ')[0]+' '+st)+'&body='+encodeURIComponent(go.dataset.body.replace('{d}',sd.split(' · ')[1]+' ('+sd.split(' · ')[0]+')').replace('{t}',st))}}
+go.addEventListener('click',function(e){if(!(sd&&st)){e.preventDefault();msg.textContent=go.dataset.pick}})})();</script>
+
 
 </main>
 
@@ -381,6 +438,7 @@ I agree that the association may use this data to manage my membership.
   <div id="contact">
     <h2>Contact</h2>
     <p>E-mail: <bdi><a href="mailto:ahaparis@outlook.com">ahaparis@outlook.com</a></bdi></p>
+    <p><a href="#rendez-vous">Book a meeting →</a></p>
     <p class="cn">Office in China (Wuhan): <bdi><a href="mailto:aha.chine@qq.com">aha.chine@qq.com</a></bdi></p>
   </div>
   <div>

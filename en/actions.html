@@ -260,6 +260,23 @@ h1,h2,h3,h4,p,li,dd,b,a{overflow-wrap:break-word}
 picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
+/* appointment requests + QR codes (2026-11-30, draft) */
+.rdv-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.5rem;align-items:start}
+.rdv-l{font-weight:700;margin:1.2rem 0 .5rem;color:var(--ink)}
+.rdv-dates,.rdv-times{display:flex;flex-wrap:wrap;gap:.5rem}
+.rdv-b{min-height:44px;padding:.45rem .9rem;font:600 .95rem var(--f-body);color:var(--navy);background:var(--paper);border:1.5px solid var(--line);border-radius:2px;cursor:pointer;text-transform:none}
+.rdv-b:hover{border-color:var(--navy)}
+.rdv-b[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.rdv .btn{margin-top:1.2rem;min-height:44px}
+.rdv-msg{display:inline-block;margin-inline-start:.6rem;color:var(--red);font-weight:600}
+.rdv-n,.rdv .jalt{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
+.rdv .jmail{font-weight:600;overflow-wrap:anywhere}
+.rdv .copy{min-height:32px;margin-inline-start:.35rem;padding:.2rem .7rem;font:600 .82rem var(--f-body);color:var(--navy);background:transparent;border:1px solid currentColor;border-radius:2px;cursor:pointer}
+.rdv-qr{display:flex;flex-direction:column;gap:1.25rem}
+.rdv-qr figure{margin:0;text-align:center;background:#fff;padding:.75rem;border:1px solid var(--line);border-radius:4px}
+.rdv-qr img{display:block;width:160px;height:160px}
+.rdv-qr figcaption{margin-top:.4rem;font:600 .85rem var(--f-body);color:#14284b;max-width:160px}
+@media (max-width:760px){.rdv-grid{grid-template-columns:1fr}.rdv-qr{flex-direction:row;flex-wrap:wrap;justify-content:center}.rdv-qr img{width:130px;height:130px}}
 
 </style>
 </head>
@@ -286,6 +303,7 @@ picture{display:contents}
     <li><a href="./#actualites">News</a></li>
     <li><a href="./#partenaires">Partners</a></li>
     <li><a href="./#contact">Contact</a></li>
+    <li><a href="./#rendez-vous">Appointments</a></li>
     <li class="m-only"><a href="https://forms.cloud.microsoft/r/ZvukM4AueZ" target="_blank" rel="noopener">Support us</a></li>
   </ul></nav>
 </div></div>
@@ -326,6 +344,7 @@ picture{display:contents}
   <div id="contact">
     <h2>Contact</h2>
     <p>E-mail: <bdi><a href="mailto:ahaparis@outlook.com">ahaparis@outlook.com</a></bdi></p>
+    <p><a href="./#rendez-vous">Book a meeting →</a></p>
     <p class="cn">Office in China (Wuhan): <bdi><a href="mailto:aha.chine@qq.com">aha.chine@qq.com</a></bdi></p>
   </div>
   <div>
