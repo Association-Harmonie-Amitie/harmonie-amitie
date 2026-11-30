@@ -334,7 +334,7 @@ def page(l, preview=False, pg='home'):
     <div class="rdv-dates" role="group" aria-labelledby="rdv-dl-{l}" data-lang="{HTML_LANG[l]}"></div>
     <p class="rdv-l" id="rdv-tl-{l}">{R['t']}</p>
     <div class="rdv-times" role="group" aria-labelledby="rdv-tl-{l}">{slots}</div>
-    <p><a class="btn btn-red rdv-go" href="mailto:{JOIN_TO}" data-pick="{a_pick}" data-subj="{a_subj}" data-body="{a_body}">{R['b']}</a> <span class="rdv-msg" role="status" aria-live="polite"></span></p>
+    <p><a class="btn btn-red rdv-go" data-gc="rdv-email" href="mailto:{JOIN_TO}" data-pick="{a_pick}" data-subj="{a_subj}" data-body="{a_body}">{R['b']}</a> <span class="rdv-msg" role="status" aria-live="polite"></span></p>
     <p class="rdv-n">{R['n']}</p>
     <p class="jalt">{JCOPY[l][0]} <bdi class="jmail">{JOIN_TO}</bdi> <button type="button" class="copy" data-copy="{JOIN_TO}" data-done="{JCOPY[l][2]}">{JCOPY[l][1]}</button></p>
   </div>
