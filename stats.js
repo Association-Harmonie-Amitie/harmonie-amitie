@@ -1,6 +1,6 @@
 /* Mesure d'audience anonyme, sans cookie ni stockage local (GoatCounter).
    匿名访问统计：不使用 Cookie，不在浏览器中保存任何数据。
-   Counts, without any personal data: clicks on form / e-mail / copy / newsletter / language links,
+   Counts, without any personal data: clicks on booking (rendez-vous) / form / e-mail / copy / newsletter / language links,
    outbound links, QR-code campaigns (?utm_campaign=...), pages read to the end, missing pages (404).
    Event names: <type>/<detail>/<page language>. Read them in GoatCounter > Paths (events are marked). */
 (function () {
@@ -25,6 +25,7 @@
     if (a.classList.contains('sub-open')) return ev('abonnement-fenetre/' + L);
     if (/^mailto:/i.test(h)) return ev('email/' + h.slice(7).split('@')[0] + '/' + L);
     if (a.closest('.langs') && a.getAttribute('hreflang')) return ev('langue/' + L + '-vers-' + a.getAttribute('hreflang').slice(0, 2));
+    if (a.dataset.gc && /^rdv|^rendez-vous/.test(a.dataset.gc) || /bookings|calendly\.com|cal\.com|zcal\.co|doodle\.com/i.test(h)) return ev('rendez-vous/' + (a.dataset.gc || 'reservation') + '/' + L);
     if (/forms\.(cloud\.)?microsoft|forms\.office|forms\.gle/i.test(h)) return ev('formulaire/' + (a.dataset.gc || 'autre') + '/' + L);
     if (/^https?:/i.test(h) && a.host && a.host !== location.host) return ev('sortie/' + a.host.replace(/^www\./, ''));
   }, true);
