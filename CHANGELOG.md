@@ -4,6 +4,10 @@ Qui fait quoi / 人机分工 : les contenus, les choix et les validations vienne
 
 Le détail de chaque version est dans l'historique Git (un commit par modification). 每次修改的细节见 Git 提交记录。
 
+## 2026-11-30 — Statistiques : clics et QR codes, toujours sans cookie / 统计：点击与二维码来源，仍不用 Cookie（en attente de validation / 待批准）
+- `stats.js` : compte de façon anonyme les clics sur les formulaires (par bouton), e-mails, copies d'adresse, fenêtre d'abonnement, changement de langue, liens externes ; les campagnes `?utm_campaign=` (QR codes) ; les pages lues jusqu'au bas ; les pages introuvables. Aucun cookie, aucun stockage local, aucune donnée personnelle.
+- `stats.js`：匿名统计表单（按按钮区分）、邮箱、复制邮箱、订阅小框、切换语言、外部链接的点击；`?utm_campaign=` 活动来源（二维码）；读到页底的页面；找不到的页面。不用 Cookie，不在浏览器存数据，不收个人信息。
+
 ## 2026-11-25 — Pied de page : ajustements / 页脚微调
 - Bureau en Chine (Wuhan) et son e-mail sur une seule ligne (écrans larges) ; l'aide au zoom passe dans « Transparence », après les statuts. Aucun texte modifié.
 - 中国联络处（武汉）与邮箱同一行（宽屏）；放大提示移到“信息公开”栏，章程一句之后。文字未改动。
