@@ -17,7 +17,7 @@ Site statique en six langues. Par langue : une page d'accueil courte, plus deux 
 ## Sections (identical anchors in every language)
 - #association : mission statement and motto
 - #actions : three fields, short teasers linking to actions.html
-- gouvernance.html#gouvernance : statement of values, honorary presidents and executive president
+- gouvernance.html#gouvernance : statement of values, honorary presidents and executive presidents (France, China)
 - #actualites : cooperations in progress, then dated past actions
 - #partenaires : written agreements, documented joint actions, supported charities
 - #engager : free membership, support, volunteer, news: each button opens the page-language "Membership and contact" Microsoft Form (fr https://forms.cloud.microsoft/r/qjyDrVn1sA, zh/en https://forms.cloud.microsoft/r/ZvukM4AueZ, es https://forms.cloud.microsoft/r/NvSwQPzXvB, ru https://forms.cloud.microsoft/r/KjnPvXzNPx, ar https://forms.cloud.microsoft/r/F3Bv8YsMaA); e-mail ahaparis@outlook.com and a copyable template remain as fallback
