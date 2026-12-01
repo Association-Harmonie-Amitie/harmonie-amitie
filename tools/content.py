@@ -365,11 +365,11 @@ EXTRA = {
    p3_p="مفوَّض من رئيسة الجمعية لتمثيلها في الفعاليات التي تُدعى إليها، والتعريف بقيمها وأهدافها لدى الشركاء والجمهور.",
    fr_h="حديقة الصداقة", fr_p="أصدقاء قدامى وشركات شريكة يرافقون أعمالنا، بموافقتهم."),
 }
-EXTRA['fr']['pub_gc']="Ce site ne dépose aucun cookie. Une mesure d'audience anonyme et sans cookie (GoatCounter) compte seulement les pages vues."
-EXTRA['zh']['pub_gc']='本网站不使用 Cookie。仅通过匿名、无 Cookie 的访问统计（GoatCounter）统计页面浏览量。'
-EXTRA['en']['pub_gc']='This site sets no cookies. Anonymous, cookie-free audience measurement (GoatCounter) only counts page views.'
-EXTRA['es']['pub_gc']='Este sitio no instala cookies. Una medición de audiencia anónima y sin cookies (GoatCounter) solo cuenta las páginas vistas.'
-EXTRA['ru']['pub_gc']='Этот сайт не использует файлы cookie. Анонимная статистика без cookie (GoatCounter) учитывает только просмотры страниц.'
-EXTRA['ar']['pub_gc']='لا يستخدم هذا الموقع ملفات تعريف الارتباط. ويقتصر قياس الجمهور المجهول الهوية ومن دون ملفات تعريف الارتباط (\u2066GoatCounter\u2069) على عدّ الصفحات المشاهدة.'
+EXTRA['fr']['pub_gc']="Ce site ne dépose aucun cookie. Une mesure d'audience anonyme et sans cookie (GoatCounter) compte les pages vues et les clics sur nos boutons et liens, sans identifier personne."
+EXTRA['zh']['pub_gc']='本网站不使用 Cookie。仅通过匿名、无 Cookie 的访问统计（GoatCounter）统计页面浏览量及按钮和链接的点击次数，不识别任何个人。'
+EXTRA['en']['pub_gc']='This site sets no cookies. Anonymous, cookie-free audience measurement (GoatCounter) counts page views and clicks on our buttons and links, without identifying anyone.'
+EXTRA['es']['pub_gc']='Este sitio no instala cookies. Una medición de audiencia anónima y sin cookies (GoatCounter) cuenta las páginas vistas y los clics en nuestros botones y enlaces, sin identificar a nadie.'
+EXTRA['ru']['pub_gc']='Этот сайт не использует файлы cookie. Анонимная статистика без cookie (GoatCounter) учитывает просмотры страниц и нажатия на кнопки и ссылки, не устанавливая личность посетителей.'
+EXTRA['ar']['pub_gc']='لا يستخدم هذا الموقع ملفات تعريف الارتباط. ويقتصر قياس الجمهور المجهول الهوية ومن دون ملفات تعريف الارتباط (\u2066GoatCounter\u2069) على عدّ الصفحات المشاهدة والنقرات على الأزرار والروابط، دون التعرّف على هوية أي شخص.'
 for _l, _d in EXTRA.items():
     T[_l].update(_d)

@@ -21,6 +21,7 @@
 <link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actions.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script data-goatcounter="https://harmonie-amitie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script defer src="../stats.js"></script>
 <link rel="stylesheet" href="../fonts/base.css">
 
 <script>document.documentElement.classList.add('js')</script>
@@ -270,7 +271,7 @@ picture{display:contents}
   <a href="#sub" class="sub-open" aria-haspopup="dialog">Boletín</a>
   <a href="./#adherer">Únase a nosotros</a>
   <nav class="langs" aria-label="Idioma"><a href="../actions.html" hreflang="fr" lang="fr" title="Français">FR</a><a href="../zh/actions.html" hreflang="zh-Hans" lang="zh-Hans" title="中文">中文</a><a href="../en/actions.html" hreflang="en" lang="en" title="English">EN</a><a href="../es/actions.html" hreflang="es" lang="es" title="Español" aria-current="page">ES</a><a href="../ru/actions.html" hreflang="ru" lang="ru" title="Русский">RU</a><a href="../ar/actions.html" hreflang="ar" lang="ar" title="العربية">عربي</a></nav>
-  <a class="btn btn-red" href="https://forms.cloud.microsoft/r/NvSwQPzXvB" target="_blank" rel="noopener">Apóyenos</a>
+  <a class="btn btn-red" href="https://forms.cloud.microsoft/r/NvSwQPzXvB" target="_blank" rel="noopener" data-gc="bandeau-soutenir">Apóyenos</a>
 </div></div>
 
 <div class="main"><div class="in">
@@ -286,7 +287,7 @@ picture{display:contents}
     <li><a href="./#actualites">Noticias</a></li>
     <li><a href="./#partenaires">Socios</a></li>
     <li><a href="./#contact">Contacto</a></li>
-    <li class="m-only"><a href="https://forms.cloud.microsoft/r/NvSwQPzXvB" target="_blank" rel="noopener">Apóyenos</a></li>
+    <li class="m-only"><a href="https://forms.cloud.microsoft/r/NvSwQPzXvB" target="_blank" rel="noopener" data-gc="menu-soutenir">Apóyenos</a></li>
   </ul></nav>
 </div></div>
 </header>
@@ -335,14 +336,14 @@ picture{display:contents}
   </div>
   <div>
     <h2><a href="../mentions-legales.html">Aviso legal (en francés)</a></h2>
-    <p>Este sitio no instala cookies. Una medición de audiencia anónima y sin cookies (GoatCounter) solo cuenta las páginas vistas.</p>
+    <p>Este sitio no instala cookies. Una medición de audiencia anónima y sin cookies (GoatCounter) cuenta las páginas vistas y los clics en nuestros botones y enlaces, sin identificar a nadie.</p>
   </div>
 </div></footer>
 <div id="sub" class="subbox" role="dialog" aria-modal="true" aria-label="Boletín"><div class="subin">
   <a href="#" class="sub-x" aria-label="Cerrar">×</a>
   <p>Reciba nuestras noticias: escriba a <bdi class="jmail">ahaparis@outlook.com</bdi> con el asunto «Suscripción». Puede darse de baja en cualquier momento.</p>
   <p><button type="button" class="copy" data-copy="ahaparis@outlook.com" data-done="Copiado">Copiar la dirección</button></p>
-  <p><a href="https://forms.cloud.microsoft/r/NvSwQPzXvB" target="_blank" rel="noopener">o rellene el formulario en línea →</a></p>
+  <p><a href="https://forms.cloud.microsoft/r/NvSwQPzXvB" target="_blank" rel="noopener" data-gc="fenetre-abonnement">o rellene el formulario en línea →</a></p>
 </div></div>
 <script>(function(){var d=document.getElementById('sub');if(!d)return;function sh(o){d.classList.toggle('open',o);if(!o&&location.hash==='#sub')history.replaceState(null,'',location.pathname+location.search)}document.querySelectorAll('.sub-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();sh(true)})});d.querySelector('.sub-x').addEventListener('click',function(e){e.preventDefault();sh(false)});d.addEventListener('click',function(e){if(e.target===d)sh(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')sh(false)})})();</script>
 <script>(function(){function cp(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){return fb(t)});return Promise.resolve(fb(t))}function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
