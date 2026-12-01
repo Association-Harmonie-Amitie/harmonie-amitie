@@ -194,7 +194,7 @@ def page(l, preview=False, pg='home'):
          "sponsor":{"@type":"Organization","name":"Commission nationale française pour l'UNESCO"}}]}
     if pg!='home':
         t['title']=html.escape({'actions':T[l]['m_actions'],'actualites':T[l]['m_news'],'gouvernance':T[l]['m_gov']}[pg],quote=False)+' · '+t['title']
-    gctag=(f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if GOATCOUNTER and not preview else '')
+    gctag=(f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n<script defer src="{up}stats.js"></script>\n' if GOATCOUNTER and not preview else '')
     if GOATCOUNTER: t['pub']=html.escape(T[l]['pub_gc'],quote=False)
     ldtag=gctag+(f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>\n' if pg=='home' else '')
     headx=f'''<title>{t['title']}</title>
@@ -302,10 +302,10 @@ def page(l, preview=False, pg='home'):
 {friends_sec}
 
 <section class="band" id="engager"><div class="in"><div class="grid g4">
-  <div id="adherer"><h3>{html.escape(JOIN[l]['h'])}</h3><p>{html.escape(JOIN[l]['p'])}</p><a class="btn btn-red" href="{html.escape(join_href(l),quote=True)}"{FT}>{html.escape(JOIN[l]['b'])}</a></div>
-  <div><h3>{t['b1_h']}</h3><p>{t['b1_p']}</p><a class="btn btn-line" href="{FORM[l]}"{FT}>{t['b1_b']}</a></div>
-  <div><h3>{t['b2_h']}</h3><p>{t['b2_p']}</p><a class="btn btn-line" href="{FORM[l]}"{FT}>{t['b2_b']}</a></div>
-  <div><h3>{t['b3_h']}</h3><p>{t['b3_p']}</p><a class="btn btn-line" href="{FORM[l]}"{FT}>{t['b3_b']}</a></div>
+  <div id="adherer"><h3>{html.escape(JOIN[l]['h'])}</h3><p>{html.escape(JOIN[l]['p'])}</p><a class="btn btn-red" href="{html.escape(join_href(l),quote=True)}"{FT} data-gc="adhesion">{html.escape(JOIN[l]['b'])}</a></div>
+  <div><h3>{t['b1_h']}</h3><p>{t['b1_p']}</p><a class="btn btn-line" href="{FORM[l]}"{FT} data-gc="soutien">{t['b1_b']}</a></div>
+  <div><h3>{t['b2_h']}</h3><p>{t['b2_p']}</p><a class="btn btn-line" href="{FORM[l]}"{FT} data-gc="benevole">{t['b2_b']}</a></div>
+  <div><h3>{t['b3_h']}</h3><p>{t['b3_p']}</p><a class="btn btn-line" href="{FORM[l]}"{FT} data-gc="nouvelles">{t['b3_b']}</a></div>
 </div>
 <div class="jrow"><small>{html.escape(JOIN[l]['n'])}</small>
   <p class="jalt">{JCOPY[l][0]} <bdi class="jmail">{JOIN_TO}</bdi> <button type="button" class="copy" data-copy="{JOIN_TO}" data-done="{JCOPY[l][2]}">{JCOPY[l][1]}</button></p>
@@ -366,7 +366,7 @@ def page(l, preview=False, pg='home'):
   <a href="#sub" class="sub-open" aria-haspopup="dialog">{t['u_news']}</a>
   <a href="{H('adherer')}">{t['u_join']}</a>
   <nav class="langs" aria-label="{a('langs_label')}">{sw}</nav>
-  <a class="btn btn-red" href="{FORM[l]}"{FT}>{t['u_support']}</a>
+  <a class="btn btn-red" href="{FORM[l]}"{FT} data-gc="bandeau-soutenir">{t['u_support']}</a>
 </div></div>
 
 <div class="main"><div class="in">
@@ -381,7 +381,7 @@ def page(l, preview=False, pg='home'):
     <li><a href="actualites.html"{cur('actualites')}>{t['m_news']}</a></li>
     <li><a href="{H('partenaires')}">{t['m_part']}</a></li>
     <li><a href="{H('contact')}">{t['m_contact']}</a></li>
-    <li class="m-only"><a href="{FORM[l]}"{FT}>{t['u_support']}</a></li>
+    <li class="m-only"><a href="{FORM[l]}"{FT} data-gc="menu-soutenir">{t['u_support']}</a></li>
   </ul></nav>
 </div></div>
 </header>
@@ -414,7 +414,7 @@ def page(l, preview=False, pg='home'):
   <a href="#" class="sub-x" aria-label="{SUB[l][3]}">×</a>
   <p>{SUB[l][0]} <bdi class="jmail">{JOIN_TO}</bdi>{SUB[l][1]}</p>
   <p><button type="button" class="copy" data-copy="{JOIN_TO}" data-done="{JCOPY[l][2]}">{JCOPY[l][1]}</button></p>
-  <p><a href="{FORM[l]}"{FT}>{SUB[l][2]} →</a></p>
+  <p><a href="{FORM[l]}"{FT} data-gc="fenetre-abonnement">{SUB[l][2]} →</a></p>
 </div></div>
 <script>(function(){{var d=document.getElementById('sub');if(!d)return;function sh(o){{d.classList.toggle('open',o);if(!o&&location.hash==='#sub')history.replaceState(null,'',location.pathname+location.search)}}document.querySelectorAll('.sub-open').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();sh(true)}})}});d.querySelector('.sub-x').addEventListener('click',function(e){{e.preventDefault();sh(false)}});d.addEventListener('click',function(e){{if(e.target===d)sh(false)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')sh(false)}})}})();</script>
 <script>(function(){{function cp(t){{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(function(){{return fb(t)}});return Promise.resolve(fb(t))}}function fb(t){{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{{document.execCommand('copy')}}catch(e){{}}document.body.removeChild(a)}}

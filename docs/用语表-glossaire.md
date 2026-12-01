@@ -1,6 +1,6 @@
 # 网站已核准用语表 · Glossaire des formulations approuvées
 
-_自动生成 · Généré automatiquement le 2026-11-25 depuis tools/content.py et tools/generate.py (`python3 -I tools/glossary.py`)._
+_自动生成 · Généré automatiquement le 2026-12-01 depuis tools/content.py et tools/generate.py (`python3 -I tools/glossary.py`)._
 
 - 中文：本表即网站现行文字，六语并列。改任何一条前，先按 SK13 列出具体替代词，经主席选择后才改 content.py，再重新生成本表。
 - Français : ce tableau est le texte en ligne, six langues côte à côte. Avant toute modification : proposer les mots exacts (SK13), attendre le choix de la Présidente, modifier content.py, puis régénérer ce tableau.
@@ -392,12 +392,12 @@ _Libellés courts ; garder la même longueur relative dans les six langues (sym�
 - **العربية** — لا يستخدم هذا الموقع ملفات تعريف الارتباط.
 
 ### `pub_gc`
-- **Français** — Ce site ne dépose aucun cookie. Une mesure d'audience anonyme et sans cookie (GoatCounter) compte seulement les pages vues.
-- **中文** — 本网站不使用 Cookie。仅通过匿名、无 Cookie 的访问统计（GoatCounter）统计页面浏览量。
-- **English** — This site sets no cookies. Anonymous, cookie-free audience measurement (GoatCounter) only counts page views.
-- **Español** — Este sitio no instala cookies. Una medición de audiencia anónima y sin cookies (GoatCounter) solo cuenta las páginas vistas.
-- **Русский** — Этот сайт не использует файлы cookie. Анонимная статистика без cookie (GoatCounter) учитывает только просмотры страниц.
-- **العربية** — لا يستخدم هذا الموقع ملفات تعريف الارتباط. ويقتصر قياس الجمهور المجهول الهوية ومن دون ملفات تعريف الارتباط (⁦GoatCounter⁩) على عدّ الصفحات المشاهدة.
+- **Français** — Ce site ne dépose aucun cookie. Une mesure d'audience anonyme et sans cookie (GoatCounter) compte les pages vues et les clics sur nos boutons et liens, sans identifier personne.
+- **中文** — 本网站不使用 Cookie。仅通过匿名、无 Cookie 的访问统计（GoatCounter）统计页面浏览量及按钮和链接的点击次数，不识别任何个人。
+- **English** — This site sets no cookies. Anonymous, cookie-free audience measurement (GoatCounter) counts page views and clicks on our buttons and links, without identifying anyone.
+- **Español** — Este sitio no instala cookies. Una medición de audiencia anónima y sin cookies (GoatCounter) cuenta las páginas vistas y los clics en nuestros botones y enlaces, sin identificar a nadie.
+- **Русский** — Этот сайт не использует файлы cookie. Анонимная статистика без cookie (GoatCounter) учитывает просмотры страниц и нажатия на кнопки и ссылки, не устанавливая личность посетителей.
+- **العربية** — لا يستخدم هذا الموقع ملفات تعريف الارتباط. ويقتصر قياس الجمهور المجهول الهوية ومن دون ملفات تعريف الارتباط (⁦GoatCounter⁩) على عدّ الصفحات المشاهدة والنقرات على الأزرار والروابط، دون التعرّف على هوية أي شخص.
 
 ### `legal`
 - **Français** — Mentions légales
