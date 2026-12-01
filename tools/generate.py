@@ -20,9 +20,34 @@ D6={'fr':"A.I.E.C. · partenaire stratégique · organisation des concerts 2024 
     'es':"A.I.E.C. · socio estratégico · organización de los conciertos de 2024 y 2025",
     'ru':"A.I.E.C. · стратегический партнёр · организация концертов 2024 и 2025 годов",
     'ar':"\u2066A.I.E.C.\u2069 · شريك استراتيجي · تنظيم حفلَي 2024 و2025"}
-# past news: (datetime, label, content key)
-NEWS=[('2025-05-25',{'zh':'2025 年 5 月 25 日','fr':'25 mai 2025','en':'25 May 2025','es':'25 de mayo de 2025','ru':'25 мая 2025 г.','ar':'25 مايو 2025'},'n3'),
-      ('2024-11-25',{'zh':'2024 年 11 月 25 日','fr':'25 novembre 2024','en':'25 November 2024','es':'25 de noviembre de 2024','ru':'25 ноября 2024 г.','ar':'25 نوفمبر 2024'},'n4')]
+# past news: (datetime, label, content key, theme)
+NEWS=[('2025-05-25',{'zh':'2025 年 5 月 25 日','fr':'25 mai 2025','en':'25 May 2025','es':'25 de mayo de 2025','ru':'25 мая 2025 г.','ar':'25 مايو 2025'},'n3','unesco'),
+      ('2024-11-25',{'zh':'2024 年 11 月 25 日','fr':'25 novembre 2024','en':'25 November 2024','es':'25 de noviembre de 2024','ru':'25 ноября 2024 г.','ar':'25 نوفمبر 2024'},'n4','soli')]
+# news page (option A chosen by the Présidente 2026-12-01): four themes; theme of each ONGOING item
+THEMES=['edu','unesco','paix','soli']
+TH={'zh':dict(edu='教育',unesco='联合国教科文组织相关',paix='和平与友谊',soli='公益慈善',all='全部',more='全部动态',none='该主题暂无动态。',
+              sub='协会在教育、联合国教科文组织相关活动、和平与友谊、公益慈善四个方面的最新消息。'),
+    'fr':dict(edu='Éducation',unesco="En lien avec l'UNESCO",paix='Paix et amitié',soli='Solidarité',all='Tout',more='Toutes les actualités',none="Pas encore d'actualité pour ce thème.",
+              sub="Les nouvelles de l'association dans quatre domaines : éducation, actions en lien avec l'UNESCO, paix et amitié, solidarité."),
+    'en':dict(edu='Education',unesco='UNESCO-related',paix='Peace and friendship',soli='Solidarity',all='All',more='All news',none='No news for this theme yet.',
+              sub="The association's news in four areas: education, UNESCO-related activities, peace and friendship, solidarity."),
+    'es':dict(edu='Educación',unesco='En relación con la UNESCO',paix='Paz y amistad',soli='Solidaridad',all='Todo',more='Todas las noticias',none='Aún no hay noticias sobre este tema.',
+              sub='Las noticias de la asociación en cuatro ámbitos: educación, actividades relacionadas con la UNESCO, paz y amistad, solidaridad.'),
+    'ru':dict(edu='Образование',unesco='В связи с ЮНЕСКО',paix='Мир и дружба',soli='Солидарность',all='Все',more='Все новости',none='По этой теме пока нет новостей.',
+              sub='Новости ассоциации по четырём направлениям: образование, мероприятия, связанные с ЮНЕСКО, мир и дружба, солидарность.'),
+    'ar':dict(edu='التعليم',unesco='أنشطة ذات صلة باليونسكو',paix='السلام والصداقة',soli='التضامن',all='الكل',more='كل الأخبار',none='لا توجد أخبار لهذا الموضوع بعد.',
+              sub='أخبار الجمعية في أربعة مجالات: التعليم، والأنشطة ذات الصلة باليونسكو، والسلام والصداقة، والتضامن.')}
+ONGOING_THEME=['soli']
+# drafts shown only in the preview, never in the site build (need the Présidente's OK): (datetime, label, {lang: text}, theme)
+DRAFTS=[('2026-12-02',{'zh':'2026 年 12 月 2 日','fr':'2 décembre 2026','en':'2 December 2026','es':'2 de diciembre de 2026','ru':'2 декабря 2026 г.','ar':'2 ديسمبر 2026'},
+  {'zh':'协会代表应邀出席法国联合国教科文组织全国委员会成立 80 周年纪念活动。',
+   'fr':"Des représentants de l'association ont assisté, sur invitation, à la célébration des 80 ans de la Commission nationale française pour l'UNESCO.",
+   'en':"Representatives of the association attended, by invitation, the 80th anniversary celebration of the French National Commission for UNESCO.",
+   'es':'Representantes de la asociación asistieron, por invitación, a la celebración del 80.º aniversario de la Comisión Nacional Francesa para la UNESCO.',
+   'ru':'Представители ассоциации по приглашению присутствовали на праздновании 80-летия Национальной комиссии Франции по делам ЮНЕСКО.',
+   'ar':'حضر ممثلون عن الجمعية، بدعوة، احتفال الذكرى الثمانين لتأسيس اللجنة الوطنية الفرنسية لليونسكو.'},'unesco')]
+SHOW_DRAFTS=False
+DRAFT_LABEL={'zh':'草稿，待确认','fr':'Brouillon, à valider','en':'Draft','es':'Borrador','ru':'Черновик','ar':'مسودة'}
 # footer hint for readers who need larger text (wording confirmed by the Présidente, 2026-11-25)
 ZOOM={'zh':'如需放大文字，请使用手机或浏览器的缩放功能。','fr':'Pour agrandir le texte, utilisez le zoom de votre téléphone ou de votre navigateur.',
       'en':"To enlarge the text, use your phone's or browser's zoom.",'es':'Para ampliar el texto, use el zoom de su teléfono o de su navegador.',
@@ -103,7 +128,7 @@ FONTS=('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700'
 ZH_SERIF='https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap&text='
 FONTS_AR='&family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Sans+Arabic:wght@400;600'
 
-PAGES=['home','actions','gouvernance']
+PAGES=['home','actions','actualites','gouvernance']
 def fname(pg): return '' if pg=='home' else pg+'.html'
 def url(l,pg='home'): return (BASE if l=='fr' else BASE+l+'/')+fname(pg)
 CLEAN=True  # site: clean folder URLs (/, /zh/); preview: explicit index.html
@@ -168,7 +193,7 @@ def page(l, preview=False, pg='home'):
          "organizer":{"@type":"Organization","name":"Comité d'animation culturelle Paris 1","url":"https://www.animationculturelle-paris1.com/"},
          "sponsor":{"@type":"Organization","name":"Commission nationale française pour l'UNESCO"}}]}
     if pg!='home':
-        t['title']=html.escape({'actions':T[l]['m_actions'],'gouvernance':T[l]['m_gov']}[pg],quote=False)+' · '+t['title']
+        t['title']=html.escape({'actions':T[l]['m_actions'],'actualites':T[l]['m_news'],'gouvernance':T[l]['m_gov']}[pg],quote=False)+' · '+t['title']
     gctag=(f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if GOATCOUNTER and not preview else '')
     if GOATCOUNTER: t['pub']=html.escape(T[l]['pub_gc'],quote=False)
     ldtag=gctag+(f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>\n' if pg=='home' else '')
@@ -192,8 +217,17 @@ def page(l, preview=False, pg='home'):
         rel(l,x,pg),HTML_LANG[x],HTML_LANG[x],html.escape(NAMES[x]),' aria-current="page"' if x==l else '',SHORT[x]) for x in LANGS)
     mt=f'<div class="mtnote" role="note"><div class="in">{t["mtnote"]} <a href="{rel(l,"fr",pg)}" hreflang="fr" lang="fr">Version française</a></div></div>\n' if l in MACHINE and t['mtnote'] else ''
     figs=''.join(f'<div class="fig"><b>{FIGS[i]}</b><span>{t["f%d"%(i+1)]}</span></div>' for i in range(5))
-    news=''.join(f'<article class="item ongoing"><span class="status">{html.escape(st)}</span><p>{html.escape(tx)}</p></article>' for st,tx in ONGOING[l])
-    news+=''.join(f'<article class="item"><time datetime="{d}">{s[l]}</time><p>{t[k]}</p></article>' for d,s,k in NEWS)
+    th=TH[l]
+    tagh=lambda k: f'<span class="ntag">{html.escape(th[k])}</span>'
+    items=[f'<article class="item ongoing" data-theme="{ONGOING_THEME[i]}">{tagh(ONGOING_THEME[i])}<span class="status">{html.escape(st)}</span><p>{html.escape(tx)}</p></article>' for i,(st,tx) in enumerate(ONGOING[l])]
+    if SHOW_DRAFTS:
+        items+=[f'<article class="item draft" data-theme="{k}">{tagh(k)}<span class="status">{DRAFT_LABEL[l]}</span><time datetime="{d}">{lb[l]}</time><p>{html.escape(tx[l])}</p></article>' for d,lb,tx,k in DRAFTS]
+    items+=[f'<article class="item" data-theme="{k}">{tagh(k)}<time datetime="{d}">{lb[l]}</time><p>{t[c]}</p></article>' for d,lb,c,k in NEWS]
+    news=''.join(items[:2])
+    news_all=''.join(items)
+    cnt={k:sum(1 for x in items if f'data-theme="{k}"' in x) for k in THEMES}
+    filt=f'<button type="button" class="nf" data-f="" aria-pressed="true">{html.escape(th["all"])} <small>{len(items)}</small></button>'+''.join(
+        f'<button type="button" class="nf" data-f="{k}" aria-pressed="false">{html.escape(th[k])} <small>{cnt[k]}</small></button>' for k in THEMES)
     t['d6']=html.escape(D6[l],quote=False)
     parts=''.join(f'<li><bdi lang="fr">{html.escape(PARTNERS[i])}</bdi><small>{t["d%d"%(i+1)]}</small></li>' for i in range(6))
     legal=f'<a href="{up}mentions-legales.html">{t["legal"]}</a>'
@@ -256,6 +290,7 @@ def page(l, preview=False, pg='home'):
   <p class="kicker">{t['news_k']}</p>
   <h2>{t['news_h']}</h2>
   <div class="news" style="margin-top:1.5rem">{news}</div>
+  <a class="more" href="actualites.html">{html.escape(th['more'])} <span aria-hidden="true">{"←" if rtl else "→"}</span></a>
 </div></section>
 
 <section class="mission" id="partenaires"><div class="in">
@@ -289,6 +324,15 @@ def page(l, preview=False, pg='home'):
   <div class="figs">{figs}</div>
   <p class="asof">{t['asof']}</p>
 </div></section>''',
+ 'actualites':f'''<section id="actualites"><div class="in">
+  <p class="kicker">{t['news_k']}</p>
+  <h1 class="h2">{t['news_h']}</h1>
+  <p class="sub">{html.escape(th['sub'])}</p>
+  <div class="nfilters" role="group" aria-label="{html.escape(th['all'],quote=True)}" hidden>{filt}</div>
+  <div class="news" id="news-list" style="margin-top:1.5rem">{news_all}</div>
+  <p class="nempty" hidden>{html.escape(th['none'])}</p>
+</div></section>
+<script>(function(){{var g=document.querySelector('.nfilters');if(!g)return;g.hidden=false;var it=document.querySelectorAll('#news-list .item'),e=document.querySelector('.nempty');g.addEventListener('click',function(ev){{var b=ev.target.closest('.nf');if(!b)return;var f=b.dataset.f,n=0;g.querySelectorAll('.nf').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});it.forEach(function(i){{var s=!f||i.dataset.theme===f;i.hidden=!s;if(s)n++}});e.hidden=n>0}})}})();</script>''',
  'gouvernance':f'''<section class="mission" id="gouvernance"><div class="in">
   <p class="kicker">{t['gov_k']}</p>
   <h1 class="h2">{t['gov_h']}</h1>
@@ -334,7 +378,7 @@ def page(l, preview=False, pg='home'):
     <li><a href="{H('association')}">{t['m_assoc']}</a></li>
     <li><a href="actions.html"{cur('actions')}>{t['m_actions']}</a></li>
     <li><a href="gouvernance.html"{cur('gouvernance')}>{t['m_gov']}</a></li>
-    <li><a href="{H('actualites')}">{t['m_news']}</a></li>
+    <li><a href="actualites.html"{cur('actualites')}>{t['m_news']}</a></li>
     <li><a href="{H('partenaires')}">{t['m_part']}</a></li>
     <li><a href="{H('contact')}">{t['m_contact']}</a></li>
     <li class="m-only"><a href="{FORM[l]}"{FT}>{t['u_support']}</a></li>
@@ -405,7 +449,9 @@ document.querySelectorAll('button.copy').forEach(function(b){{b.addEventListener
 def main():
     preview=None
     global CLEAN
+    global SHOW_DRAFTS
     if '--preview' in sys.argv: preview=sys.argv[sys.argv.index('--preview')+1]; CLEAN=False
+    if '--drafts' in sys.argv: SHOW_DRAFTS=True
     ROOT=os.path.dirname(HERE)  # repo root (tools/ next to the pages); aha-website/ layout writes to site/
     if not os.path.exists(os.path.join(ROOT,'CNAME')): ROOT=os.path.join(ROOT,'site')
     global SITE_ROOT; SITE_ROOT=ROOT

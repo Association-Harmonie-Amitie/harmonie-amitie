@@ -263,6 +263,18 @@ picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
 
+/* news page: theme tags and filters (option A, 2026-12-01) */
+.item .ntag{display:block;font:600 .78rem var(--f-body);color:var(--navy);margin-bottom:.35rem}
+.item.draft{border-style:dashed}
+.item[hidden]{display:none}
+.nfilters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.nf{font:600 .9rem var(--f-body);padding:.45rem .8rem;min-height:44px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.nf small{font-weight:400;opacity:.8}
+.nf[aria-pressed="true"]{background:var(--navy);color:#fff}
+.nf:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nempty{margin-top:1rem;color:var(--navy)}
+#actualites .more{display:inline-block;margin-top:1.25rem;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--red)}#actualites .more:hover{color:var(--red)}
+
 </style>
 </head>
 <body>
@@ -284,7 +296,7 @@ picture{display:contents}
     <li><a href="#association">关于协会</a></li>
     <li><a href="actions.html">我们的行动</a></li>
     <li><a href="gouvernance.html">治理</a></li>
-    <li><a href="#actualites">动态</a></li>
+    <li><a href="actualites.html">动态</a></li>
     <li><a href="#partenaires">合作与支持</a></li>
     <li><a href="#contact">联系</a></li>
     <li class="m-only"><a href="https://forms.cloud.microsoft/r/ZvukM4AueZ" target="_blank" rel="noopener">支持我们</a></li>
@@ -337,7 +349,8 @@ picture{display:contents}
 <section id="actualites"><div class="in">
   <p class="kicker">动态</p>
   <h2>最新动态</h2>
-  <div class="news" style="margin-top:1.5rem"><article class="item ongoing"><span class="status">筹备中</span><p>2026 年冬季物资募集：来自中国的热心捐赠者向法国马耳他骑士团在巴黎的接待驳船“圣让之花号”（Fleuron Saint-Jean）捐赠 500 双袜子和 24 件披肩毯，为当地的无家可归者送去温暖。和谊协会负责此次物资的运输组织工作。</p></article><article class="item"><time datetime="2025-05-25">2025 年 5 月 25 日</time><p>应第 15 届多元文化节（2025 年 5 月 17 日至 27 日）主办方巴黎一区文化活动委员会邀请，由法国国家管弦乐团成员组成的巴黎弦乐团在圣路易岛教堂演出。该多元文化节由法国联合国教科文组织全国委员会冠名；本场音乐会由和谊协会赞助、A.I.E.C. 承办。</p></article><article class="item"><time datetime="2024-11-25">2024 年 11 月 25 日</time><p>由法国国际妙音同善会发起，和谊协会协助：中国的企业会员捐赠 40 件冬衣，法国的企业会员负责运输，由巴黎二十区一座教堂的本堂神父接收，转交有需要的人。</p></article></div>
+  <div class="news" style="margin-top:1.5rem"><article class="item ongoing" data-theme="soli"><span class="ntag">公益慈善</span><span class="status">筹备中</span><p>2026 年冬季物资募集：来自中国的热心捐赠者向法国马耳他骑士团在巴黎的接待驳船“圣让之花号”（Fleuron Saint-Jean）捐赠 500 双袜子和 24 件披肩毯，为当地的无家可归者送去温暖。和谊协会负责此次物资的运输组织工作。</p></article><article class="item" data-theme="unesco"><span class="ntag">联合国教科文组织相关</span><time datetime="2025-05-25">2025 年 5 月 25 日</time><p>应第 15 届多元文化节（2025 年 5 月 17 日至 27 日）主办方巴黎一区文化活动委员会邀请，由法国国家管弦乐团成员组成的巴黎弦乐团在圣路易岛教堂演出。该多元文化节由法国联合国教科文组织全国委员会冠名；本场音乐会由和谊协会赞助、A.I.E.C. 承办。</p></article></div>
+  <a class="more" href="actualites.html">全部动态 <span aria-hidden="true">→</span></a>
 </div></section>
 
 <section class="mission" id="partenaires"><div class="in">

@@ -262,6 +262,18 @@ picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
 
+/* news page: theme tags and filters (option A, 2026-12-01) */
+.item .ntag{display:block;font:600 .78rem var(--f-body);color:var(--navy);margin-bottom:.35rem}
+.item.draft{border-style:dashed}
+.item[hidden]{display:none}
+.nfilters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.nf{font:600 .9rem var(--f-body);padding:.45rem .8rem;min-height:44px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.nf small{font-weight:400;opacity:.8}
+.nf[aria-pressed="true"]{background:var(--navy);color:#fff}
+.nf:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nempty{margin-top:1rem;color:var(--navy)}
+#actualites .more{display:inline-block;margin-top:1.25rem;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--red)}#actualites .more:hover{color:var(--red)}
+
 </style>
 </head>
 <body>
@@ -283,7 +295,7 @@ picture{display:contents}
     <li><a href="./#association">关于协会</a></li>
     <li><a href="actions.html" aria-current="page">我们的行动</a></li>
     <li><a href="gouvernance.html">治理</a></li>
-    <li><a href="./#actualites">动态</a></li>
+    <li><a href="actualites.html">动态</a></li>
     <li><a href="./#partenaires">合作与支持</a></li>
     <li><a href="./#contact">联系</a></li>
     <li class="m-only"><a href="https://forms.cloud.microsoft/r/ZvukM4AueZ" target="_blank" rel="noopener">支持我们</a></li>

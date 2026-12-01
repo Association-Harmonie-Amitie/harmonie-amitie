@@ -4,7 +4,7 @@
 const {chromium, devices} = require('playwright');
 const BASE = (process.argv[2] || 'http://localhost:8765').replace(/\/$/, '');
 const LANGS = ['', 'zh/', 'en/', 'es/', 'ru/', 'ar/'];
-const PAGES = ['', 'actions.html', 'gouvernance.html'];
+const PAGES = ['', 'actions.html', 'actualites.html', 'gouvernance.html'];
 const WECHAT = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.47(0x18002f2c) NetType/WIFI Language/zh_CN';
 const ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'gc.zgo.at', 'harmonie-amitie.goatcounter.com'];
 let fails = 0, checks = 0;

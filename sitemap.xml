@@ -121,6 +121,66 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actions.html"/>
   </url>
   <url>
+    <loc>https://harmonie-amitie.com/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://harmonie-amitie.com/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harmonie-amitie.com/zh/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonie-amitie.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://harmonie-amitie.com/es/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://harmonie-amitie.com/ru/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonie-amitie.com/ar/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://harmonie-amitie.com/zh/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://harmonie-amitie.com/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harmonie-amitie.com/zh/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonie-amitie.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://harmonie-amitie.com/es/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://harmonie-amitie.com/ru/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonie-amitie.com/ar/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://harmonie-amitie.com/en/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://harmonie-amitie.com/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harmonie-amitie.com/zh/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonie-amitie.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://harmonie-amitie.com/es/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://harmonie-amitie.com/ru/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonie-amitie.com/ar/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://harmonie-amitie.com/es/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://harmonie-amitie.com/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harmonie-amitie.com/zh/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonie-amitie.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://harmonie-amitie.com/es/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://harmonie-amitie.com/ru/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonie-amitie.com/ar/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://harmonie-amitie.com/ru/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://harmonie-amitie.com/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harmonie-amitie.com/zh/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonie-amitie.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://harmonie-amitie.com/es/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://harmonie-amitie.com/ru/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonie-amitie.com/ar/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actualites.html"/>
+  </url>
+  <url>
+    <loc>https://harmonie-amitie.com/ar/actualites.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://harmonie-amitie.com/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harmonie-amitie.com/zh/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonie-amitie.com/en/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://harmonie-amitie.com/es/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://harmonie-amitie.com/ru/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonie-amitie.com/ar/actualites.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonie-amitie.com/actualites.html"/>
+  </url>
+  <url>
     <loc>https://harmonie-amitie.com/gouvernance.html</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://harmonie-amitie.com/gouvernance.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harmonie-amitie.com/zh/gouvernance.html"/>

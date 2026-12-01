@@ -262,6 +262,18 @@ picture{display:contents}
 /* footer: China office label and e-mail on one line on wide screens (Présidente, 2026-11-25) */
 @media (min-width:1000px){footer .cn{white-space:nowrap}footer .in{grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) minmax(0,1fr)}}
 
+/* news page: theme tags and filters (option A, 2026-12-01) */
+.item .ntag{display:block;font:600 .78rem var(--f-body);color:var(--navy);margin-bottom:.35rem}
+.item.draft{border-style:dashed}
+.item[hidden]{display:none}
+.nfilters{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.nf{font:600 .9rem var(--f-body);padding:.45rem .8rem;min-height:44px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.nf small{font-weight:400;opacity:.8}
+.nf[aria-pressed="true"]{background:var(--navy);color:#fff}
+.nf:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nempty{margin-top:1rem;color:var(--navy)}
+#actualites .more{display:inline-block;margin-top:1.25rem;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--red)}#actualites .more:hover{color:var(--red)}
+
 </style>
 </head>
 <body>
@@ -284,7 +296,7 @@ picture{display:contents}
     <li><a href="#association">About</a></li>
     <li><a href="actions.html">Our work</a></li>
     <li><a href="gouvernance.html">Governance</a></li>
-    <li><a href="#actualites">News</a></li>
+    <li><a href="actualites.html">News</a></li>
     <li><a href="#partenaires">Partners</a></li>
     <li><a href="#contact">Contact</a></li>
     <li class="m-only"><a href="https://forms.cloud.microsoft/r/ZvukM4AueZ" target="_blank" rel="noopener">Support us</a></li>
@@ -337,7 +349,8 @@ picture{display:contents}
 <section id="actualites"><div class="in">
   <p class="kicker">News</p>
   <h2>Latest news</h2>
-  <div class="news" style="margin-top:1.5rem"><article class="item ongoing"><span class="status">In preparation</span><p>Winter collection 2026: donors in China are offering 500 pairs of socks and 24 blanket-capes to the Fleuron Saint-Jean, the Ordre de Malte France&#x27;s shelter barge for homeless people in Paris. A.H.A. is arranging the shipment.</p></article><article class="item"><time datetime="2025-05-25">25 May 2025</time><p>At the invitation of the Comité d'animation culturelle Paris 1, organiser of the 15th Festival of Cultural Diversity (17–27 May 2025), held under the patronage of the French National Commission for UNESCO: concert by the Orchestre à cordes de Paris, made up of members of the Orchestre national de France, at the church of Saint-Louis-en-l'Île, organised by A.I.E.C. with support from A.H.A.</p></article><article class="item"><time datetime="2024-11-25">25 November 2024</time><p>At the initiative of the Association Internationale La Voix de la Compassion, with help from A.H.A.: 40 winter coats donated by a member company in China, transported by a member company in France and handed to the parish priest of a church in the 20th arrondissement of Paris, for people in need.</p></article></div>
+  <div class="news" style="margin-top:1.5rem"><article class="item ongoing" data-theme="soli"><span class="ntag">Solidarity</span><span class="status">In preparation</span><p>Winter collection 2026: donors in China are offering 500 pairs of socks and 24 blanket-capes to the Fleuron Saint-Jean, the Ordre de Malte France&#x27;s shelter barge for homeless people in Paris. A.H.A. is arranging the shipment.</p></article><article class="item" data-theme="unesco"><span class="ntag">UNESCO-related</span><time datetime="2025-05-25">25 May 2025</time><p>At the invitation of the Comité d'animation culturelle Paris 1, organiser of the 15th Festival of Cultural Diversity (17–27 May 2025), held under the patronage of the French National Commission for UNESCO: concert by the Orchestre à cordes de Paris, made up of members of the Orchestre national de France, at the church of Saint-Louis-en-l'Île, organised by A.I.E.C. with support from A.H.A.</p></article></div>
+  <a class="more" href="actualites.html">All news <span aria-hidden="true">→</span></a>
 </div></section>
 
 <section class="mission" id="partenaires"><div class="in">
