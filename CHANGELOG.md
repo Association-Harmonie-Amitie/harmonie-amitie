@@ -4,6 +4,12 @@ Qui fait quoi / 人机分工 : les contenus, les choix et les validations vienne
 
 Le détail de chaque version est dans l'historique Git (un commit par modification). 每次修改的细节见 Git 提交记录。
 
+## 2026-12-23 — Partenaires : trois groupes, prêts à accueillir de nouveaux partenaires / 合作方分为三组，便于日后增加（validé par la Présidente / 主席批准）
+- Trois groupes (Éducation et jeunesse, Culture et arts, Solidarité) dans les six langues ; un groupe vide n'est pas affiché. Textes des partenaires inchangés.
+- 六语分为三组（教育与青年、文化与艺术、公益与关怀）；没有成员的组不显示。合作方介绍文字未改动。
+- Les liens vers les sites des partenaires s'affichent un par un, après leur accord signé (`PARTNER_SIGNED` dans `tools/generate.py`).
+- 合作方网站链接在对方签署同意书后逐一显示（`tools/generate.py` 中的 `PARTNER_SIGNED`）。
+
 ## 2026-11-30 — Statistiques : clics et QR codes, toujours sans cookie / 统计：点击与二维码来源，仍不用 Cookie（validé par la Présidente le 2026-12-01 / 主席 12-01 批准）
 - Texte « cookies » du pied de page (six langues) et des mentions légales mis à jour. 页脚（六语）和法律声明的 Cookie 说明已更新。
 - `stats.js` : compte de façon anonyme les clics sur les formulaires (par bouton), e-mails, copies d'adresse, fenêtre d'abonnement, changement de langue, liens externes ; les campagnes `?utm_campaign=` (QR codes) ; les pages lues jusqu'au bas ; les pages introuvables. Aucun cookie, aucun stockage local, aucune donnée personnelle.
