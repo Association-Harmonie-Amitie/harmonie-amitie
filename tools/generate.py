@@ -14,12 +14,23 @@ PARTNERS=['IFAC du Pays de Montbéliard','Association Paris Pont Alexandre III',
           'Association Internationale La Voix de la Compassion',
           "Association internationale d'échanges culturels"]
 # subline of the 6th partner (A.I.E.C., RNA W751211126)
-D6={'fr':"A.I.E.C. · partenaire stratégique · organisation des concerts 2024 et 2025",
-    'zh':"A.I.E.C. · 长期战略合作伙伴 · 2024、2025 年音乐会承办方",
-    'en':"A.I.E.C. · strategic partner · organiser of the 2024 and 2025 concerts",
-    'es':"A.I.E.C. · socio estratégico · organización de los conciertos de 2024 y 2025",
-    'ru':"A.I.E.C. · стратегический партнёр · организация концертов 2024 и 2025 годов",
-    'ar':"\u2066A.I.E.C.\u2069 · شريك استراتيجي · تنظيم حفلَي 2024 و2025"}
+D6={'fr':"A.I.E.C. · partenaire stratégique · ensemble pour l'enseignement du chinois · organisation des concerts 2024 et 2025",
+    'zh':"A.I.E.C. · 长期战略合作伙伴 · 共同推广中文教育 · 2024、2025 年音乐会承办方",
+    'en':"A.I.E.C. · strategic partner · together promoting Chinese-language teaching · organiser of the 2024 and 2025 concerts",
+    'es':"A.I.E.C. · socio estratégico · juntos por la enseñanza del chino · organización de los conciertos de 2024 y 2025",
+    'ru':"A.I.E.C. · стратегический партнёр · вместе развиваем преподавание китайского языка · организация концертов 2024 и 2025 годов",
+    'ar':"\u2066A.I.E.C.\u2069 · شريك استراتيجي · معًا لتعزيز تعليم اللغة الصينية · تنظيم حفلَي 2024 و2025"}
+# partner groups: (heading per language, [indexes in PARTNERS]). To add a partner: PARTNERS + its d<n> line in content.py
+# (six languages) + its index here. A group without partners is not shown, so new groups can be prepared in advance.
+PARTNER_GROUPS=[
+ ({'fr':'Éducation et jeunesse','zh':'教育与青年','en':'Education and youth','es':'Educación y juventud','ru':'Образование и молодёжь','ar':'التعليم والشباب'},[5,0]),
+ ({'fr':'Culture et arts','zh':'文化与艺术','en':'Culture and arts','es':'Cultura y artes','ru':'Культура и искусство','ar':'الثقافة والفنون'},[1,2]),
+ ({'fr':'Solidarité','zh':'公益与关怀','en':'Solidarity','es':'Solidaridad','ru':'Солидарность','ar':'التضامن'},[3,4]),
+]
+# partners' own websites (index in PARTNERS -> address), only once the Présidente has approved the link
+PARTNER_LINKS={3:'https://www.ordredemaltefrance.org/hebergement-durgence-a-paris/',
+               5:'https://100an.org/'}
+VISIT={'fr':'Voir le site','zh':'访问网站','en':'Visit website','es':'Visitar el sitio','ru':'Перейти на сайт','ar':'زيارة الموقع'}
 # past news: (datetime, label, content key)
 NEWS=[('2025-05-25',{'zh':'2025 年 5 月 25 日','fr':'25 mai 2025','en':'25 May 2025','es':'25 de mayo de 2025','ru':'25 мая 2025 г.','ar':'25 مايو 2025'},'n3'),
       ('2024-11-25',{'zh':'2024 年 11 月 25 日','fr':'25 novembre 2024','en':'25 November 2024','es':'25 de noviembre de 2024','ru':'25 ноября 2024 г.','ar':'25 نوفمبر 2024'},'n4')]
@@ -195,7 +206,12 @@ def page(l, preview=False, pg='home'):
     news=''.join(f'<article class="item ongoing"><span class="status">{html.escape(st)}</span><p>{html.escape(tx)}</p></article>' for st,tx in ONGOING[l])
     news+=''.join(f'<article class="item"><time datetime="{d}">{s[l]}</time><p>{t[k]}</p></article>' for d,s,k in NEWS)
     t['d6']=html.escape(D6[l],quote=False)
-    parts=''.join(f'<li><bdi lang="fr">{html.escape(PARTNERS[i])}</bdi><small>{t["d%d"%(i+1)]}</small></li>' for i in range(6))
+    def visit(i):
+        if i not in PARTNER_LINKS: return ''
+        return f'<a class="visit" href="{PARTNER_LINKS[i]}" target="_blank" rel="noopener" aria-label="{VISIT[l]} : {html.escape(PARTNERS[i])}">{VISIT[l]} <span aria-hidden="true">↗</span></a>'
+    def partner(i):
+        return f'<li><bdi lang="fr">{html.escape(PARTNERS[i])}</bdi><small>{t["d%d"%(i+1)]}</small>{visit(i)}</li>'
+    parts=''.join(f'<div><h3>{g[l]}</h3><ul class="partners">{"".join(partner(i) for i in ids)}</ul></div>' for g,ids in PARTNER_GROUPS if ids)
     legal=f'<a href="{up}mentions-legales.html">{t["legal"]}</a>'
     cur=lambda x: ' aria-current="page"' if pg==x else ''
     cards_full=f'''<div class="cards">
@@ -261,7 +277,7 @@ def page(l, preview=False, pg='home'):
 <section class="mission" id="partenaires"><div class="in">
   <p class="kicker">{t['par_k']}</p>
   <h2>{t['par_h']}</h2>
-  <ul class="partners" style="margin-top:1.5rem">{parts}</ul>
+  <div class="pgroups">{parts}</div>
 </div></section>
 
 {friends_sec}
