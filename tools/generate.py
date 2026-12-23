@@ -6,6 +6,7 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0,HERE)
 from content import LANGS, NAMES, HTML_LANG, MACHINE, T
 import fonts as fontsmod
+import advisers
 
 BASE='https://harmonie-amitie.com/'
 SHORT={'fr':'FR','zh':'中文','en':'EN','es':'ES','ru':'RU','ar':'عربي'}
@@ -303,6 +304,7 @@ def page(l, preview=False, pg='home'):
     MAIN=MAINS[pg]
     if pg!='home':  # sub-pages have no h2 sections: card titles are the second level (heading order, a11y)
         MAIN=MAIN.replace('<h3','<h2').replace('</h3>','</h2>')
+    if pg=='gouvernance': MAIN+=advisers.section(l)  # hidden while tools/advisers.py lists nobody
     HERO=f'''<div class="hero">
   <picture><source srcset="{up}img/concert-2025.webp" type="image/webp"><img src="{up}img/concert-2025.jpg" alt="{a('hero_alt')}" width="1079" height="553" fetchpriority="high"></picture>
   <div class="in">
