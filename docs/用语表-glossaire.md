@@ -1,6 +1,6 @@
 # 网站已核准用语表 · Glossaire des formulations approuvées
 
-_自动生成 · Généré automatiquement le 2026-12-01 depuis tools/content.py et tools/generate.py (`python3 -I tools/glossary.py`)._
+_自动生成 · Généré automatiquement le 2026-12-23 depuis tools/content.py et tools/generate.py (`python3 -I tools/glossary.py`)._
 
 - 中文：本表即网站现行文字，六语并列。改任何一条前，先按 SK13 列出具体替代词，经主席选择后才改 content.py，再重新生成本表。
 - Français : ce tableau est le texte en ligne, six langues côte à côte. Avant toute modification : proposer les mots exacts (SK13), attendre le choix de la Présidente, modifier content.py, puis régénérer ce tableau.
