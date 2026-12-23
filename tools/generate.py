@@ -28,7 +28,8 @@ PARTNER_GROUPS=[
  ({'fr':'Solidarité','zh':'公益与关怀','en':'Solidarity','es':'Solidaridad','ru':'Солидарность','ar':'التضامن'},[3,4]),
 ]
 # partners' own websites (index in PARTNERS -> address), only once the Présidente has approved the link
-PARTNER_LINKS={3:'https://www.ordredemaltefrance.org/hebergement-durgence-a-paris/',
+PARTNER_LINKS={0:'https://www.ifac-pm.com/',
+               3:'https://www.ordredemaltefrance.org/hebergement-durgence-a-paris/',
                5:'https://100an.org/'}
 VISIT={'fr':'Voir le site','zh':'访问网站','en':'Visit website','es':'Visitar el sitio','ru':'Перейти на сайт','ar':'زيارة الموقع'}
 # past news: (datetime, label, content key)
